@@ -10,7 +10,7 @@ interface Ev { id: string; type: string; source: string; source_event_id: string
   trace_ref: string | null; evidence_uri: string | null; status: string; receipt_id: string | null; transaction_ref: string | null }
 interface Cost { cost_type: string; description: string; amount: string; currency: string; quantity: string | null; unit: string | null; unit_price: string | null;
   provenance: string; rate_ref: string | null; evidence_ids: string[]; economic_key: string; explanatory: boolean; note: string | null }
-interface Effect { key: string; effect_id: string; kind: string; basis: string; amount: string; currency: string; status: string; provenance: { source?: string; rationale?: string } | string;
+interface Effect { key: string; effect_id: string; kind: string; basis: string; amount: string | null; currency: string; status: string; provenance: { source?: string; rationale?: string } | string;
   attribution: string | null; evidence_ids: string[]; note: string | null }
 interface Valuation { handling_cost: string | null; benefit: string; loss: string; net: string | null; complete: boolean; reason: string | null }
 export interface Explain {
@@ -96,7 +96,7 @@ export function Receipt() {
                   {d.effects.length === 0 ? <p className="muted">No value effects (no benefit or loss attributed).</p> : (
                     <table className="table compact"><thead><tr><th>Effect</th><th>Basis</th><th>Kind</th><th className="r">Amount</th><th>Source</th></tr></thead>
                       <tbody>{d.effects.map((e) => <tr key={e.key}><td>{e.effect_id}{e.note && <div className="muted small">{e.note}</div>}</td><td>{e.basis}</td><td>{e.kind}</td>
-                        <td className="r"><Money v={e.kind === "loss" ? "-" + e.amount : e.amount} sign /></td><td className="small">{typeof e.provenance === "string" ? e.provenance : e.provenance.source}{e.attribution && <> · {e.attribution}</>}{typeof e.provenance !== "string" && e.provenance.rationale && <div className="muted">{e.provenance.rationale}</div>}</td></tr>)}</tbody></table>
+                        <td className="r">{e.amount === null || e.amount === undefined ? <span className="muted" title="No amount: the evidence for it is missing">—</span> : <Money v={e.kind === "loss" ? "-" + e.amount : e.amount} sign />}</td><td className="small">{typeof e.provenance === "string" ? e.provenance : e.provenance.source}{e.attribution && <> · {e.attribution}</>}{typeof e.provenance !== "string" && e.provenance.rationale && <div className="muted">{e.provenance.rationale}</div>}</td></tr>)}</tbody></table>
                   )}
                 </section>
                 <section className="panel">
