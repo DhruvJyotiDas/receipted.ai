@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ApiError, api, setSession, setUnauthorizedHandler } from "./api";
+import { AUTOPLAY } from "./DemoPlayer";
 import { setDefaultTimezone } from "./format";
 
 export interface Workspace { id: string; slug: string; name: string; kind: string; industry: string | null; currency: string; timezone: string; roles?: string[] }
@@ -80,13 +81,19 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
   const [busy, setBusy] = useState(false);
   const [hints, setHints] = useState<Hints | null>(null);
   useEffect(() => { api.get<Hints>("/v1/auth/hints").then(setHints, () => setHints(null)); }, []);
-  async function guest(role: string) {
+  async function guest(role: string, watch = false) {
     setBusy(true);
     setError(null);
     try {
       const r = await api.post<{ csrf_token: string; workspace: Workspace }>("/v1/auth/demo", { role });
       setSession(r.csrf_token, r.workspace.id);
-      if (!localStorage.getItem(TOUR_DONE)) sessionStorage.setItem(TOUR_START, "1");
+      if (watch) {
+        sessionStorage.removeItem(TOUR_START);
+        sessionStorage.setItem(AUTOPLAY, "1");
+      } else {
+        sessionStorage.removeItem(AUTOPLAY);
+        if (!localStorage.getItem(TOUR_DONE)) sessionStorage.setItem(TOUR_START, "1");
+      }
       await onDone();
     } catch (err) {
       setError((err as ApiError).message);
@@ -116,8 +123,10 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
         {hints?.demo && hints.guest_roles.length > 0 && (
           <section className="guest" aria-labelledby="guest-title">
             <h2 id="guest-title">Try the demo</h2>
-            <p className="small muted">No sign-up. Every company, customer and amount here is synthetic. A short guided tour starts after you enter.</p>
-            <button type="button" className="primary" disabled={busy} onClick={() => void guest("analyst")}>Explore as an analyst</button>
+            <p className="small muted">No sign-up. The demo uses synthetic data.</p>
+            <button type="button" className="primary" disabled={busy} onClick={() => void guest("analyst", true)}>▶ Watch the demo</button>
+            <button type="button" disabled={busy} onClick={() => void guest("analyst")}>Explore it yourself as an analyst</button>
+            <p className="or small muted">or explore in another role</p>
             <div className="guest-roles">
               {hints.guest_roles.filter((r) => r !== "analyst").map((r) => (
                 <button type="button" key={r} disabled={busy} onClick={() => void guest(r)}>{ROLE_LABEL[r] ?? r}</button>

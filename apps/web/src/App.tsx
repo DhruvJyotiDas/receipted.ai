@@ -15,6 +15,7 @@ import { Reviews } from "./pages/Reviews";
 import { Scenarios } from "./pages/Scenarios";
 import { Sources } from "./pages/Sources";
 import { Transactions } from "./pages/Transactions";
+import { DemoPlayer, useAutoplay } from "./DemoPlayer";
 import { Tour, useTour } from "./Tour";
 import { ErrorBoundary, useApi, useFilterLink, useFocusTitleOnNavigate, useOnChanged } from "./ui";
 
@@ -37,6 +38,7 @@ const FILTERS = ["date_from", "date_to", "channel", "team", "task_type", "releas
 export function App() {
   const { me, logout, switchTo } = useAuth();
   const tour = useTour();
+  const demo = useAutoplay();
   const [navOpen, setNavOpen] = useState(false);
   const loc = useLocation();
   const link = useFilterLink();
@@ -86,10 +88,15 @@ export function App() {
           </>}
         </span>
         <span className="who">{me?.user?.name} <span className="muted small">({me?.roles.join(", ")})</span></span>
-        <button onClick={tour.start} aria-label="Start the guided tour">Tour</button>
-        <button onClick={() => void logout()}>Sign out</button>
+        {me?.demo_mode && <button disabled={demo.playing} onClick={() => {
+          if (tour.open) tour.close();
+          demo.play();
+        }}>▶ Watch demo</button>}
+        <button onClick={() => { demo.stop(); tour.start(); }} aria-label="Start the guided tour">Tour</button>
+        <button onClick={() => { demo.stop(); void logout(); }}>Sign out</button>
       </header>
-      {tour.open && <Tour onClose={tour.close} />}
+      {tour.open && !demo.playing && <Tour onClose={tour.close} />}
+      {me?.demo_mode && demo.playing && <DemoPlayer onStop={demo.stop} />}
       <nav className="rail" aria-label="Main">
         <ul>
           {NAV.map(([to, label]) => (

@@ -257,3 +257,25 @@ progress { width: 100%; height: 10px; }
 .tour .tour-actions { display: flex; align-items: center; gap: .5rem; }
 .tour .tour-actions .spacer { flex: 1; }
 @media (prefers-reduced-motion: reduce) { .tour .tour-progress span { transition: none; } }
+
+/* Self-playing demo */
+.demo-cursor { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; transition: transform .9s cubic-bezier(.45, .05, .25, 1);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .35)); }
+.demo-cursor .demo-click { position: absolute; left: -10px; top: -10px; width: 24px; height: 24px; border-radius: 50%;
+  border: 3px solid var(--accent); opacity: 0; }
+.demo-cursor.clicking svg { transform: scale(.86); transform-origin: 2px 2px; }
+.demo-cursor.clicking .demo-click { animation: demo-ripple .45s ease-out; }
+@keyframes demo-ripple { from { opacity: .9; transform: scale(.3); } to { opacity: 0; transform: scale(1.8); } }
+.demo-ring { position: fixed; z-index: 999; pointer-events: none; border: 3px solid var(--accent); border-radius: 8px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .18); transition: all .5s ease; }
+.demo-bar { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 1001; width: min(640px, calc(100vw - 2rem));
+  background: var(--ink, #111827); color: #fff; border-radius: var(--radius); padding: .8rem 1rem; display: grid; gap: .45rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .35); }
+.demo-bar p { margin: 0; line-height: 1.45; font-size: 1rem; }
+.demo-bar .demo-step { color: #aab4c2; }
+.demo-bar .demo-progress { height: 4px; background: #3b4555; border-radius: 2px; overflow: hidden; }
+.demo-bar .demo-progress span { display: block; height: 100%; background: #7aa7ff; transition: width .3s; }
+.demo-bar .demo-actions { display: flex; gap: .5rem; justify-content: flex-end; }
+.demo-bar button:not(.primary) { background: transparent; color: #fff; border-color: #4a5566; }
+@media (prefers-reduced-motion: reduce) { .demo-cursor, .demo-ring, .demo-bar .demo-progress span { transition: none; }
+  .demo-cursor.clicking .demo-click { animation: none; } }
