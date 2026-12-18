@@ -372,3 +372,30 @@ def test_demo_reversal_is_delivered_once(app, world):
     again = integ.post("/v1/demo/deliver-reversal")
     assert again.status_code == 409 and again.json()["error"]["code"] == "already_delivered"
     assert as_(app, world, "analyst").post("/v1/demo/deliver-reversal").status_code == 403  # needs ingest
+
+
+def test_guest_demo_sign_in_is_demo_only_and_never_admin(app, world):
+    """The public demo offers one-click sign-in, but only for non-admin synthetic demo users and only in demo mode."""
+    from dataclasses import replace
+
+    from troi_api.main import create_app
+
+    with scoped(world["app_url"], world["tenant"]) as s:
+        for email, role in (("analyst@demo.local", "analyst"), ("admin@demo.local", "org_admin")):
+            user = workspaces.ensure_user(s, email, f"Demo {role}", PASSWORD)
+            workspaces.add_member(s, world["tenant"], user.id, [role])
+    client = TestClient(app)
+    hints = client.get("/v1/auth/hints").json()
+    assert hints["demo"] and "analyst" in hints["guest_roles"] and "org_admin" not in hints["guest_roles"]
+    assert client.post("/v1/auth/demo", json={"role": "org_admin"}).status_code in (400, 422)
+    assert client.post("/v1/auth/demo", json={"role": "integrator"}).status_code in (400, 422)
+    r = client.post("/v1/auth/demo", json={"role": "analyst", "workspace": world["tenant"]})
+    assert r.status_code == 200, r.text
+    s = Session(client, r.json()["csrf_token"], world["tenant"])
+    me = s.get("/v1/auth/me").json()
+    assert me["user"]["email"] == "analyst@demo.local" and me["roles"] == ["analyst"]
+    assert "admin.members" not in me["permissions"] and "admin.keys" not in me["permissions"]
+    # Outside demo mode the route does not exist.
+    closed = TestClient(create_app(replace(app.state.settings, demo_mode=False)))
+    assert closed.post("/v1/auth/demo", json={"role": "analyst"}).status_code == 404
+    assert closed.get("/v1/auth/hints").json()["guest_roles"] == []

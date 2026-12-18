@@ -20,15 +20,18 @@ export class ApiError extends Error {
   }
 }
 
-let csrf: string | null = sessionStorage.getItem("troi.csrf");
+// The CSRF token is shared by every tab of this browser (like the session cookie); the workspace stays per tab.
+let csrf: string | null = localStorage.getItem("troi.csrf") ?? sessionStorage.getItem("troi.csrf");  // older builds kept it per tab
+if (csrf) localStorage.setItem("troi.csrf", csrf);
+sessionStorage.removeItem("troi.csrf");
 let workspace: string | null = sessionStorage.getItem("troi.workspace");
 let onUnauthorized: (() => void) | null = null;
 
 export function setSession(token: string | null, ws: string | null) {
   csrf = token;
   workspace = ws;
-  if (token) sessionStorage.setItem("troi.csrf", token);
-  else sessionStorage.removeItem("troi.csrf");
+  if (token) localStorage.setItem("troi.csrf", token);
+  else localStorage.removeItem("troi.csrf");
   if (ws) sessionStorage.setItem("troi.workspace", ws);
   else sessionStorage.removeItem("troi.workspace");
 }

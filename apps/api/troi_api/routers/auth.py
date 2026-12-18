@@ -54,7 +54,12 @@ def login(body: LoginIn, request: Request, response: Response) -> dict[str, Any]
     spaces = _workspaces(settings, user_id)
     if not spaces:
         raise ServiceError("no_workspace", "this account has no workspace memberships", status=403)
-    chosen = next((w for w in spaces if body.workspace in (w["id"], w["slug"])), spaces[0])
+    return _start_session(request, response, settings, user_id, name, email, spaces, body.workspace, "auth.login")
+
+
+def _start_session(request: Request, response: Response, settings, user_id: str, name: str, email: str,  # noqa: ANN001, PLR0913
+                   spaces: list[dict[str, Any]], workspace: str | None, action: str) -> dict[str, Any]:
+    chosen = next((w for w in spaces if workspace in (w["id"], w["slug"])), spaces[0])
     session_token, csrf = token(), token()
     now = clock.now()
     with scoped(settings.database_url) as s:
@@ -63,11 +68,46 @@ def login(body: LoginIn, request: Request, response: Response) -> dict[str, Any]
                             expires_at=now + timedelta(hours=settings.session_ttl_hours),
                             user_agent=(request.headers.get("user-agent") or "")[:200]))
     with scoped(settings.database_url, chosen["id"], user_id) as s:
-        audit(s, Actor(chosen["id"], user_id), "auth.login", "user", user_id)
+        audit(s, Actor(chosen["id"], user_id), action, "user", user_id)
     response.set_cookie(SESSION_COOKIE, session_token, httponly=True, secure=settings.cookie_secure, samesite="strict",
                         max_age=settings.session_ttl_hours * 3600, path="/")
     return {"user": {"id": user_id, "name": name, "email": email}, "csrf_token": csrf, "workspaces": spaces,
             "workspace": chosen}
+
+
+# One-click guest sign-in for the public synthetic demo. Admin and integrator accounts stay password-only, so guests
+# cannot manage members, API keys, sources or workspace settings.
+GUEST_ROLES: dict[str, str] = {
+    "analyst": "analyst@demo.local",
+    "reviewer": "reviewer@demo.local",
+    "policy_author": "author@demo.local",
+    "finance_approver": "finance@demo.local",
+    "auditor": "auditor@demo.local",
+}
+
+
+class GuestIn(BaseModel):
+    role: str = "analyst"
+    workspace: str | None = "northwind-demo"  # the richest synthetic workspace; falls back to the first membership
+
+
+@router.post("/auth/demo", summary="Demo only: sign in as a synthetic demo user without a password")
+def demo_login(body: GuestIn, request: Request, response: Response) -> dict[str, Any]:
+    settings = settings_of(request)
+    if not settings.demo_mode:
+        raise NotFound("route")
+    email = GUEST_ROLES.get(body.role)
+    if email is None:
+        raise ServiceError("invalid_role", f"guest roles are {sorted(GUEST_ROLES)}")
+    with scoped(settings.database_url) as s:
+        user = s.scalar(select(m.User).where(m.User.email == email))
+        if not user or user.disabled:
+            raise ServiceError("demo_not_ready", "the demo is still being prepared; try again in a minute", status=503)
+        user_id, name = user.id, user.display_name
+    spaces = _workspaces(settings, user_id)
+    if not spaces:
+        raise ServiceError("demo_not_ready", "the demo is still being prepared; try again in a minute", status=503)
+    return _start_session(request, response, settings, user_id, name, email, spaces, body.workspace, "auth.demo_login")
 
 
 @router.post("/auth/logout")
@@ -83,9 +123,10 @@ def logout(response: Response, c: Ctx = Depends(ctx)) -> dict[str, str]:
 
 
 @router.get("/auth/hints", summary="Public sign-in hints: whether this is a demo and whether it is hosted")
-def hints(request: Request) -> dict[str, bool]:
+def hints(request: Request) -> dict[str, Any]:
     settings = settings_of(request)
-    return {"demo": settings.demo_mode, "hosted": settings.is_hosted}
+    return {"demo": settings.demo_mode, "hosted": settings.is_hosted,
+            "guest_roles": list(GUEST_ROLES) if settings.demo_mode else []}
 
 
 @router.get("/auth/me")

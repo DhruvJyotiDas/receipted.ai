@@ -236,3 +236,24 @@ progress { width: 100%; height: 10px; }
   .node { min-width: 0; width: 100%; }
   .flow li { width: 100%; flex-direction: column; align-items: stretch; }
 }
+
+/* Guest demo sign-in */
+.login .guest { display: grid; gap: .5rem; padding-bottom: .75rem; border-bottom: 1px solid var(--line); margin-bottom: .25rem; }
+.login .guest h2 { font-size: 1rem; margin: 0; }
+.login .guest-roles { display: flex; flex-wrap: wrap; gap: .4rem; }
+.login .guest-roles button { flex: 1 1 auto; font-size: .85rem; }
+.login .guest .or { text-align: center; margin: .25rem 0 0; }
+
+/* Guided tour */
+.tour { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; width: min(380px, calc(100vw - 2rem)); background: var(--panel);
+  border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 1rem 1.1rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .22); display: grid; gap: .5rem; }
+.tour h2 { font-size: 1.05rem; margin: 0; outline: none; }
+.tour p { margin: 0; line-height: 1.45; }
+.tour .tour-head { display: flex; align-items: center; justify-content: space-between; }
+.tour .tour-try { background: var(--bg, #f5f7fa); border-radius: 6px; padding: .5rem .6rem; font-size: .9rem; }
+.tour .tour-progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.tour .tour-progress span { display: block; height: 100%; background: var(--accent); transition: width .2s; }
+.tour .tour-actions { display: flex; align-items: center; gap: .5rem; }
+.tour .tour-actions .spacer { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .tour .tour-progress span { transition: none; } }

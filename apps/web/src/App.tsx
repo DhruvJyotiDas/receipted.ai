@@ -15,6 +15,7 @@ import { Reviews } from "./pages/Reviews";
 import { Scenarios } from "./pages/Scenarios";
 import { Sources } from "./pages/Sources";
 import { Transactions } from "./pages/Transactions";
+import { Tour, useTour } from "./Tour";
 import { ErrorBoundary, useApi, useFilterLink, useFocusTitleOnNavigate, useOnChanged } from "./ui";
 
 const NAV: [string, string, string?][] = [
@@ -35,6 +36,7 @@ const FILTERS = ["date_from", "date_to", "channel", "team", "task_type", "releas
 
 export function App() {
   const { me, logout, switchTo } = useAuth();
+  const tour = useTour();
   const [navOpen, setNavOpen] = useState(false);
   const loc = useLocation();
   const link = useFilterLink();
@@ -84,8 +86,10 @@ export function App() {
           </>}
         </span>
         <span className="who">{me?.user?.name} <span className="muted small">({me?.roles.join(", ")})</span></span>
+        <button onClick={tour.start} aria-label="Start the guided tour">Tour</button>
         <button onClick={() => void logout()}>Sign out</button>
       </header>
+      {tour.open && <Tour onClose={tour.close} />}
       <nav className="rail" aria-label="Main">
         <ul>
           {NAV.map(([to, label]) => (
