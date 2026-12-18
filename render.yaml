@@ -1,0 +1,44 @@
+# Render Blueprint for the hosted synthetic demo (free plans). Secrets are set in the dashboard, never here.
+databases:
+  - name: receipted-db
+    databaseName: receipted_db
+    user: receipted_db_user
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+    ipAllowList: []          # internal connections only
+
+services:
+  - type: web
+    name: receipted
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    dockerCommand: troi serve --journeys 200
+    healthCheckPath: /healthz
+    envVars:
+      - key: TROI_ADMIN_DATABASE_URL
+        fromDatabase:
+          name: receipted-db
+          property: connectionString
+      - key: TROI_ENV
+        value: demo
+      - key: TROI_DEMO_MODE
+        value: "true"
+      - key: TROI_COOKIE_SECURE
+        value: "true"
+      - key: TROI_LLM_PROVIDER
+        value: none
+      - key: TROI_BUILD
+        value: render
+      - key: TROI_ALLOWED_ORIGINS
+        value: https://receipted-obr2.onrender.com,https://receipted.ai,https://www.receipted.ai
+      - key: TROI_SECRET_KEY
+        sync: false
+      - key: TROI_STORAGE_KEY
+        sync: false
+      - key: TROI_DEMO_PASSWORD
+        sync: false
