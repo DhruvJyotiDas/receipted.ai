@@ -1,0 +1,121 @@
+{
+  "name": "terminal error",
+  "description": "A terminal failure with no recovery inside the transaction.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_errored",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:errored",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_errored",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:errored",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Please help"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_errored",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:errored",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Let me do that",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "document.opened",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_errored",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:errored",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e05",
+      "type": "task.failed",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_errored",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:errored",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {
+        "terminal": true,
+        "error": "upstream_unavailable"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_errored",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:errored",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:errored": {
+      "label": "errored",
+      "state": "final",
+      "effects": {
+        "errored_assumed": "configured"
+      }
+    }
+  }
+}

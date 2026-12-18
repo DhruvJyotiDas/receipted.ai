@@ -1,0 +1,52 @@
+{
+  "name": "unresolved: source coverage incomplete",
+  "description": "Same silence, but the source has not confirmed completeness. The engine waits instead of labelling no_answer (missing-evidence path).",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_waiting_on_source",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:waiting_on_source",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_waiting_on_source",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:waiting_on_source",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "email:waiting_on_source": {
+      "label": null,
+      "state": "waiting",
+      "pending_reason_contains": "source coverage incomplete"
+    }
+  }
+}

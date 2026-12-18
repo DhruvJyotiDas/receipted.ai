@@ -1,0 +1,114 @@
+{
+  "events": [
+    {
+      "id": "otel:b1b1b1b1b1b1b1b1:input",
+      "source": "urn:test:connector",
+      "type": "usage.recorded",
+      "time": "2026-12-15T09:00:01.200000Z",
+      "correlation": {
+        "journey": "j_903",
+        "transaction": "chat:conv_77",
+        "trace_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "actor": {
+        "type": "ai",
+        "ref": "support-bot"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "unit": "llm.input_token",
+        "quantity": "1840",
+        "provider": "synthetic-llm",
+        "charge_id": "otel-b1b1b1b1b1b1b1b1",
+        "component": "input",
+        "model": "model-x"
+      },
+      "channel": "chat"
+    },
+    {
+      "id": "otel:b1b1b1b1b1b1b1b1:output",
+      "source": "urn:test:connector",
+      "type": "usage.recorded",
+      "time": "2026-12-15T09:00:01.200000Z",
+      "correlation": {
+        "journey": "j_903",
+        "transaction": "chat:conv_77",
+        "trace_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "actor": {
+        "type": "ai",
+        "ref": "support-bot"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "unit": "llm.output_token",
+        "quantity": "212",
+        "provider": "synthetic-llm",
+        "charge_id": "otel-b1b1b1b1b1b1b1b1",
+        "component": "output",
+        "model": "model-x"
+      },
+      "channel": "chat"
+    },
+    {
+      "id": "otel:b2b2b2b2b2b2b2b2:tool",
+      "source": "urn:test:connector",
+      "type": "tool.call",
+      "time": "2026-12-15T09:00:01.300000Z",
+      "correlation": {
+        "transaction": "chat:conv_77",
+        "trace_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "actor": {
+        "type": "ai",
+        "ref": "refund-agent"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "tool": "lookup_order"
+      },
+      "channel": "chat"
+    },
+    {
+      "id": "otel:b2b2b2b2b2b2b2b2:tool-usage",
+      "source": "urn:test:connector",
+      "type": "usage.recorded",
+      "time": "2026-12-15T09:00:01.300000Z",
+      "correlation": {
+        "transaction": "chat:conv_77",
+        "trace_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1"
+      },
+      "actor": {
+        "type": "ai",
+        "ref": "refund-agent"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "unit": "tool.call",
+        "quantity": "1",
+        "provider": "tool-runtime",
+        "charge_id": "otel-b2b2b2b2b2b2b2b2"
+      },
+      "channel": "chat"
+    }
+  ],
+  "skipped": [
+    {
+      "reason": "span has no troi.transaction or gen_ai.conversation.id",
+      "span": "b3b3b3b3b3b3b3b3"
+    }
+  ],
+  "extra": {}
+}

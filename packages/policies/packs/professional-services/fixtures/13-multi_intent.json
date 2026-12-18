@@ -1,0 +1,284 @@
+{
+  "name": "multi-intent conversation",
+  "description": "Two intents in one conversation become two transactions, each judged on its own record. The journey-level value is owned once, by the first success.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#1",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#1",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "First thing I need"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#1",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Handling the first one",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "document.opened",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#1",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e05",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#1",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "450.00"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#1",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#2",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Also, a second, separate request",
+        "new_intent": true
+      }
+    },
+    {
+      "id": "e09",
+      "type": "review.requested",
+      "time": "2026-12-15T10:03:06Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#2",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2211",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "300.00"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#2",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Handling the second one",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "document.opened",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#2",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2211",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e12",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:04:30Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#2",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2211",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2211",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "300.00"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_professional_services_multi_intent",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:multi_intent#2",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:multi_intent#1": {
+      "label": "success",
+      "effects": {
+        "review_value": "configured"
+      }
+    },
+    "email:multi_intent#2": {
+      "label": "success",
+      "no_effects": [
+        "review_value"
+      ]
+    }
+  }
+}

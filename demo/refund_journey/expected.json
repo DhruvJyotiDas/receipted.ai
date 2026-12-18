@@ -1,0 +1,13 @@
+{
+  "_comment": "Hand-calculated golden answers from the specification. Independent of the implementation; never read by production code.",
+  "transactions": {
+    "chat:conv_1": {"label": "wrong", "handling_cost": "0.18", "loss_observed": "3.00"},
+    "voice:c55": {"label": "looped", "handling_cost": "0.42", "loss_scenario": "1.00"},
+    "desk:t9": {"label": "success", "handling_cost": "1.90", "labour": "1.60", "shared": "0.30", "benefit_modelled": "6.00"}
+  },
+  "observed": {"handling_cost": "2.50", "known_cost_plus_loss": "5.50", "net": null, "roi_pct": null},
+  "modelled": {"handling_cost": "2.50", "net": "0.50", "roi_pct": "20.00"},
+  "scenario": {"handling_cost": "2.50", "net": "-0.50", "roi_pct": "-20.00"},
+  "scenario_penalty_sensitivity": {"0.50": "0.00", "1.00": "-20.00", "10.00": "-380.00"},
+  "after_reversal": {"scenario": {"net": "-6.50", "roi_pct": "-260.00"}, "original_snapshot_scenario_roi_pct": "-20.00"}
+}

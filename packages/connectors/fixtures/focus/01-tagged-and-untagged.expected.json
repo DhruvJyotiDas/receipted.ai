@@ -1,0 +1,66 @@
+{
+  "events": [
+    {
+      "id": "focus:res-llm-1:2026-12-15T00:00:00Z",
+      "source": "urn:test:connector",
+      "type": "charge.recorded",
+      "time": "2026-12-15T01:00:00Z",
+      "correlation": {
+        "journey": "j_903",
+        "transaction": "chat:conv_77"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "authoritative",
+        "final": true
+      },
+      "data": {
+        "provider": "SyntheticCloud",
+        "charge_id": "focus-res-llm-1-2026-12-15T00:00:00Z",
+        "amount": "0.042",
+        "currency": "USD",
+        "unit": "Tokens"
+      }
+    },
+    {
+      "id": "focus:row5:2026-12-15T00:00:00Z",
+      "source": "urn:test:connector",
+      "type": "charge.recorded",
+      "time": "2026-12-15T01:00:00Z",
+      "correlation": {
+        "transaction": "desk:zd-48213"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "authoritative",
+        "final": true
+      },
+      "data": {
+        "provider": "Queue",
+        "charge_id": "focus-row5-2026-12-15T00:00:00Z",
+        "amount": "0.30",
+        "currency": "EUR",
+        "unit": "Requests"
+      }
+    }
+  ],
+  "skipped": [
+    {
+      "row": 4,
+      "reason": "BilledCost is not a decimal"
+    }
+  ],
+  "extra": {
+    "billed_total": {
+      "USD": "1.292",
+      "EUR": "0.30"
+    },
+    "unattributed": {
+      "USD": "1.250"
+    }
+  }
+}

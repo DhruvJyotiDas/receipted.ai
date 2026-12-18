@@ -1,0 +1,18 @@
+{
+  "description": "Example raw inputs for the hospital pack in the ingestion envelope format. Synthetic data only.",
+  "industry": "healthcare",
+  "sources": [
+    {
+      "name": "urn:fixture:patient-portal-chat",
+      "max_trust": "reported"
+    },
+    {
+      "name": "urn:fixture:scheduling",
+      "max_trust": "authoritative"
+    }
+  ],
+  "expected_labels": {
+    "chat:success": "success",
+    "chat:contradicted": "wrong"
+  }
+}

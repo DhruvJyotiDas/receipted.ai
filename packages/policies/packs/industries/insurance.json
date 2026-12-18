@@ -1,0 +1,23 @@
+{
+  "id": "industry.insurance",
+  "version": "1.0.0",
+  "kind": "industry",
+  "scope": {
+    "industry": "insurance"
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Insurance operations layer",
+    "author": "pack:insurance",
+    "change_reason": "Initial pack",
+    "description": "Claims review routing. Claimed amounts are evidence, never value."
+  },
+  "review": {
+    "exposure_threshold": "50.00",
+    "random_audit_rate": "0.08",
+    "route": "queue:claims-quality"
+  },
+  "pending": {
+    "owner": "queue:claims-quality"
+  }
+}

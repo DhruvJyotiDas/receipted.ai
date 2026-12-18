@@ -1,0 +1,194 @@
+{
+  "name": "legitimate repeat is not a loop",
+  "description": "The same prompt repeats because of system_retry; that is a legitimate retry, not a loop.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference",
+        "retry_reason": "system_retry"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference",
+        "retry_reason": "system_retry"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Yes, that is right"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "tool.call",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "order.cancelled"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "order.cancelled",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "refund_total": "84.20"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_ecommerce_legitimate_repeat",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:legitimate_repeat": {
+      "label": "success",
+      "no_flags": [
+        "loop_detected"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "events": [],
+  "skipped": [
+    {
+      "reason": "time entry needs start, end and agent_id",
+      "id": 32
+    }
+  ],
+  "extra": {}
+}

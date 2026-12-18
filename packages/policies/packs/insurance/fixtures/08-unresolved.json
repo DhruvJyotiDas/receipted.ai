@@ -1,0 +1,125 @@
+{
+  "name": "unresolved: no authoritative record yet",
+  "description": "The transaction ended but no final authoritative record exists. It stays open with a reason and is routed for review.",
+  "industry": "insurance",
+  "events": [
+    {
+      "id": "e01",
+      "type": "claim.intake.submitted",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_insurance_unresolved",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "claim_intake",
+        "claimed_amount": "1250.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_insurance_unresolved",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "data": {
+        "text": "Please do this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_insurance_unresolved",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "data": {
+        "text": "Submitted",
+        "intent": "confirm_submitted"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_insurance_unresolved",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_insurance_unresolved",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "claim.registered"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_insurance_unresolved",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:unresolved": {
+      "label": null,
+      "state": "open",
+      "pending_reason_contains": "no terminal rule matched"
+    }
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "id": "professional-services.contract-review",
+  "version": "1.0.0",
+  "kind": "task",
+  "extends": [
+    "base.core"
+  ],
+  "scope": {
+    "task_type": "contract_review"
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Professional services: contract review (human only)",
+    "author": "pack:professional-services",
+    "change_reason": "Initial pack",
+    "description": "A reviewer reviews one contract against a fee quote. No AI acts in this task. Success needs a final matter-system sign-off billed at the quoted fee. A completion claim contradicted by a final reopening is wrong. Labour is priced by role from active work intervals only.",
+    "example_inputs": "examples/raw-events.jsonl",
+    "fixtures": "fixtures/*.json",
+    "synthetic": true
+  },
+  "facts": {
+    "requested_value": {
+      "op": "latest",
+      "event": [
+        "review.requested",
+        "review.request.corrected"
+      ],
+      "field": "data.fee_quote",
+      "scope": "transaction"
+    },
+    "completed_value": {
+      "op": "latest",
+      "event": "review.signed_off",
+      "field": "data.billed_fee",
+      "scope": "linked",
+      "where": [
+        {
+          "field": "trust",
+          "op": "eq",
+          "value": "authoritative"
+        },
+        {
+          "field": "final",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "completed_correctly": {
+      "op": "compare",
+      "cmp": "eq",
+      "left": {
+        "op": "latest",
+        "event": "review.signed_off",
+        "field": "data.billed_fee",
+        "scope": "linked",
+        "where": [
+          {
+            "field": "trust",
+            "op": "eq",
+            "value": "authoritative"
+          },
+          {
+            "field": "final",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "right": {
+        "op": "latest",
+        "event": [
+          "review.requested",
+          "review.request.corrected"
+        ],
+        "field": "data.fee_quote",
+        "scope": "transaction"
+      }
+    },
+    "completed_wrong_value": {
+      "op": "compare",
+      "cmp": "ne",
+      "left": {
+        "op": "latest",
+        "event": "review.signed_off",
+        "field": "data.billed_fee",
+        "scope": "linked",
+        "where": [
+          {
+            "field": "trust",
+            "op": "eq",
+            "value": "authoritative"
+          },
+          {
+            "field": "final",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "right": {
+        "op": "latest",
+        "event": [
+          "review.requested",
+          "review.request.corrected"
+        ],
+        "field": "data.fee_quote",
+        "scope": "transaction"
+      }
+    },
+    "contradicted": {
+      "op": "contradiction",
+      "assertion": {
+        "event": "status.asserted",
+        "claim_field": "data.claim",
+        "object_type": "matter"
+      },
+      "contradicts": {
+        "review.completed": [
+          "review.reopened"
+        ]
+      },
+      "confirms": {
+        "review.completed": [
+          "review.signed_off"
+        ]
+      },
+      "require_final": true,
+      "trust": [
+        "authoritative"
+      ]
+    },
+    "loop": {
+      "actor": [
+        "human"
+      ]
+    },
+    "answer_deadline": {
+      "within": "P2D",
+      "grace": "PT4H"
+    }
+  },
+  "rules": [
+    {
+      "id": "contradicted_claim",
+      "label": "wrong",
+      "when": {
+        "fact": "contradicted",
+        "op": "is_true"
+      },
+      "reason": "an asserted review.completed is contradicted by a final authoritative review.reopened"
+    },
+    {
+      "id": "wrong_value",
+      "label": "wrong",
+      "when": {
+        "fact": "completed_wrong_value",
+        "op": "is_true"
+      },
+      "reason": "final review.signed_off billed_fee differs from the requested fee_quote"
+    },
+    {
+      "id": "verified_completion",
+      "label": "success",
+      "when": {
+        "fact": "completed_correctly",
+        "op": "is_true"
+      },
+      "reason": "final authoritative review.signed_off matches the requested fee_quote"
+    }
+  ],
+  "conflict_facts": [
+    "contradicted"
+  ],
+  "effects": [
+    {
+      "id": "fee_written_off",
+      "label": "wrong",
+      "kind": "loss",
+      "basis": "observed",
+      "scope": "transaction",
+      "amount_from": {
+        "event": "fee.written_off",
+        "field": "data.amount",
+        "scope": "linked"
+      },
+      "description": "Fee actually written off because a review signed off as complete was reopened"
+    },
+    {
+      "id": "review_value",
+      "label": "success",
+      "kind": "benefit",
+      "basis": "modelled",
+      "scope": "journey",
+      "amount": "40.00",
+      "estimate": {
+        "rationale": "Signed-off value of a review completed at the quoted fee (avoided partner rework)",
+        "owner": "finance:practice-economics",
+        "evidence_period": "2026-Q3",
+        "bounds": [
+          "30.00",
+          "50.00"
+        ],
+        "expires": "2027-06-30",
+        "method": "matter profitability review (synthetic)"
+      },
+      "reversed_by": {
+        "event": "review.withdrawn",
+        "scope": "linked"
+      },
+      "description": "Value assigned once per journey to the transaction that achieved it (convention, not causation)"
+    },
+    {
+      "id": "friction_loop",
+      "label": "looped",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "5.00",
+      "estimate": {
+        "rationale": "Assumed friction from a repetition loop; not observed"
+      }
+    },
+    {
+      "id": "errored_assumed",
+      "label": "errored",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "10.00",
+      "estimate": {
+        "rationale": "Assumed cost of a failed attempt; not observed"
+      }
+    },
+    {
+      "id": "no_answer_assumed",
+      "label": "no_answer",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "15.00",
+      "estimate": {
+        "rationale": "Assumed cost of an unanswered request; not observed"
+      }
+    }
+  ],
+  "rate_cards": [
+    "rc.operations",
+    "rc.labour-2026"
+  ],
+  "labour_roles": [
+    "senior_reviewer"
+  ],
+  "units": [
+    "document.page"
+  ],
+  "required_evidence": [
+    "review.requested",
+    "review.signed_off|review.reopened"
+  ],
+  "review": {
+    "exposure_threshold": "100.00",
+    "random_audit_rate": "0.10"
+  }
+}

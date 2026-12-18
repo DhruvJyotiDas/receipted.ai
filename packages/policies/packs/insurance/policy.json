@@ -1,0 +1,260 @@
+{
+  "id": "insurance.claim-intake",
+  "version": "1.0.0",
+  "kind": "task",
+  "extends": [
+    "base.core"
+  ],
+  "scope": {
+    "task_type": "claim_intake"
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Insurance: first notice of loss intake",
+    "author": "pack:insurance",
+    "change_reason": "Initial pack",
+    "description": "Register one claim from first notice. Success needs a final claims-system registration whose claimed amount matches the notice (after any customer correction). A registration claim contradicted by a final rejection is wrong. The claimed amount is never a benefit.",
+    "example_inputs": "examples/raw-events.jsonl",
+    "fixtures": "fixtures/*.json",
+    "synthetic": true
+  },
+  "facts": {
+    "requested_value": {
+      "op": "latest",
+      "event": [
+        "claim.intake.submitted",
+        "claim.intake.corrected"
+      ],
+      "field": "data.claimed_amount",
+      "scope": "transaction"
+    },
+    "completed_value": {
+      "op": "latest",
+      "event": "claim.registered",
+      "field": "data.claimed_amount",
+      "scope": "linked",
+      "where": [
+        {
+          "field": "trust",
+          "op": "eq",
+          "value": "authoritative"
+        },
+        {
+          "field": "final",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "completed_correctly": {
+      "op": "compare",
+      "cmp": "eq",
+      "left": {
+        "op": "latest",
+        "event": "claim.registered",
+        "field": "data.claimed_amount",
+        "scope": "linked",
+        "where": [
+          {
+            "field": "trust",
+            "op": "eq",
+            "value": "authoritative"
+          },
+          {
+            "field": "final",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "right": {
+        "op": "latest",
+        "event": [
+          "claim.intake.submitted",
+          "claim.intake.corrected"
+        ],
+        "field": "data.claimed_amount",
+        "scope": "transaction"
+      }
+    },
+    "completed_wrong_value": {
+      "op": "compare",
+      "cmp": "ne",
+      "left": {
+        "op": "latest",
+        "event": "claim.registered",
+        "field": "data.claimed_amount",
+        "scope": "linked",
+        "where": [
+          {
+            "field": "trust",
+            "op": "eq",
+            "value": "authoritative"
+          },
+          {
+            "field": "final",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "right": {
+        "op": "latest",
+        "event": [
+          "claim.intake.submitted",
+          "claim.intake.corrected"
+        ],
+        "field": "data.claimed_amount",
+        "scope": "transaction"
+      }
+    },
+    "contradicted": {
+      "op": "contradiction",
+      "assertion": {
+        "event": "assistant.assertion",
+        "claim_field": "data.claim",
+        "object_type": "claim"
+      },
+      "contradicts": {
+        "claim.registered": [
+          "claim.registration.rejected"
+        ]
+      },
+      "confirms": {
+        "claim.registered": [
+          "claim.registered"
+        ]
+      },
+      "require_final": true,
+      "trust": [
+        "authoritative"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "contradicted_claim",
+      "label": "wrong",
+      "when": {
+        "fact": "contradicted",
+        "op": "is_true"
+      },
+      "reason": "an asserted claim.registered is contradicted by a final authoritative claim.registration.rejected"
+    },
+    {
+      "id": "wrong_value",
+      "label": "wrong",
+      "when": {
+        "fact": "completed_wrong_value",
+        "op": "is_true"
+      },
+      "reason": "final claim.registered claimed_amount differs from the requested claimed_amount"
+    },
+    {
+      "id": "verified_completion",
+      "label": "success",
+      "when": {
+        "fact": "completed_correctly",
+        "op": "is_true"
+      },
+      "reason": "final authoritative claim.registered matches the requested claimed_amount"
+    }
+  ],
+  "conflict_facts": [
+    "contradicted"
+  ],
+  "effects": [
+    {
+      "id": "claim_rework",
+      "label": "wrong",
+      "kind": "loss",
+      "basis": "observed",
+      "scope": "transaction",
+      "amount_from": {
+        "event": "claim.rework.charged",
+        "field": "data.amount",
+        "scope": "linked"
+      },
+      "description": "Adjuster rework fee actually charged to correct a wrongly registered claim"
+    },
+    {
+      "id": "intake_value",
+      "label": "success",
+      "kind": "benefit",
+      "basis": "modelled",
+      "scope": "journey",
+      "amount": "12.00",
+      "estimate": {
+        "rationale": "Signed-off value of a correctly registered claim (avoided manual intake and adjuster re-contact)",
+        "owner": "finance:claims-operations",
+        "evidence_period": "2026-Q3",
+        "bounds": [
+          "8.00",
+          "16.00"
+        ],
+        "expires": "2027-06-30",
+        "method": "intake time study (synthetic)"
+      },
+      "reversed_by": {
+        "event": "claim.registration.voided",
+        "scope": "linked"
+      },
+      "description": "Value assigned once per journey to the transaction that achieved it (convention, not causation)"
+    },
+    {
+      "id": "friction_loop",
+      "label": "looped",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "1.00",
+      "estimate": {
+        "rationale": "Assumed friction from a repetition loop; not observed"
+      }
+    },
+    {
+      "id": "errored_assumed",
+      "label": "errored",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "3.00",
+      "estimate": {
+        "rationale": "Assumed cost of a failed attempt; not observed"
+      }
+    },
+    {
+      "id": "no_answer_assumed",
+      "label": "no_answer",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "2.00",
+      "estimate": {
+        "rationale": "Assumed cost of an unanswered request; not observed"
+      }
+    }
+  ],
+  "rate_cards": [
+    "rc.llm-standard",
+    "rc.operations",
+    "rc.labour-2026"
+  ],
+  "labour_roles": [
+    "claims_admin"
+  ],
+  "units": [
+    "llm.input_token",
+    "llm.output_token",
+    "tool.call",
+    "document.page"
+  ],
+  "required_evidence": [
+    "claim.intake.submitted",
+    "claim.registered|claim.registration.rejected"
+  ],
+  "review": {
+    "exposure_threshold": "50.00",
+    "random_audit_rate": "0.08"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "name": "claim contradicted by authority",
+  "description": "The agent claimed completion; a final authoritative record says otherwise. Wrong, with the observed loss read from evidence.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "support.request.created",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_chat_support_contradicted",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "refund_assistance",
+        "requested_amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_chat_support_contradicted",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Please sort this out"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_chat_support_contradicted",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Done, that is all completed for you",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_chat_support_contradicted",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_chat_support_contradicted",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "refund.completed"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_chat_support_contradicted",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "payment.refund.failed",
+      "time": "2026-12-15T10:30:00Z",
+      "journey": "j_chat_support_contradicted",
+      "source": "urn:fixture:processor",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "subject"
+        ]
+      ],
+      "data": {
+        "reason": "authority_record"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "payment.credit.issued",
+      "time": "2026-12-15T11:00:00Z",
+      "journey": "j_chat_support_contradicted",
+      "source": "urn:fixture:processor",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "subject"
+        ]
+      ],
+      "data": {
+        "amount": "5.00",
+        "reason": "goodwill",
+        "currency": "USD"
+      }
+    }
+  ],
+  "expect": {
+    "chat:contradicted": {
+      "label": "wrong",
+      "state": "final",
+      "effects": {
+        "goodwill_credit": "5.00"
+      },
+      "no_effects": [
+        "closure"
+      ]
+    }
+  }
+}

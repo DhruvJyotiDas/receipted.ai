@@ -1,0 +1,10 @@
+{"id": "rc.operations", "version": "1", "currency": "USD", "effective_from": "2026-01-01T00:00:00Z", "effective_to": null,
+ "scope": "tenant", "description": "Synthetic operational unit rates",
+ "items": {
+   "document.page": {"type": "per_unit", "price": "0.05"},
+   "external.check": {"type": "minimum", "price": "0.30", "minimum": "0.40"},
+   "scan.event": {"type": "per_unit", "price": "0.01"},
+   "inventory.lookup": {"type": "per_unit", "price": "0.002"},
+   "sms.message": {"type": "per_unit", "price": "0.0079"},
+   "search.query": {"type": "tiered", "mode": "graduated", "tiers": [{"up_to": "1000", "price": "0.001"}, {"up_to": null, "price": "0.0008"}]}
+ }}

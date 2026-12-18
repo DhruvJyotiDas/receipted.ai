@@ -1,0 +1,12 @@
+{
+  "name": "customer defers (custom sixth label)",
+  "description": "The customer decides to change later. The extension's own label, deferred, applies; no value effect is defined for it.",
+  "events": [
+    {"id": "e01", "type": "plan.change.requested", "time": "2026-12-15T10:00:00Z", "journey": "j_tel_3", "tx": "chat:tel_3", "channel": "chat", "team": "digital", "actor": "customer", "source": "urn:fixture:telco-chat", "objects": [["subscription", "sub_79", "concerns"]], "data": {"task_type": "plan_change", "plan_code": "UNL-25"}},
+    {"id": "e02", "type": "conversation.turn", "time": "2026-12-15T10:00:06Z", "journey": "j_tel_3", "tx": "chat:tel_3", "channel": "chat", "team": "digital", "actor": "customer", "source": "urn:fixture:telco-chat", "data": {"text": "What would the unlimited plan cost?"}},
+    {"id": "e03", "type": "conversation.turn", "time": "2026-12-15T10:00:30Z", "journey": "j_tel_3", "tx": "chat:tel_3", "channel": "chat", "team": "digital", "actor": "ai", "source": "urn:fixture:telco-chat", "data": {"text": "It is 25 per month", "intent": "quote"}},
+    {"id": "e04", "type": "plan.change.deferred", "time": "2026-12-15T10:01:00Z", "journey": "j_tel_3", "tx": "chat:tel_3", "channel": "chat", "team": "digital", "actor": "customer", "source": "urn:fixture:telco-chat", "data": {"reason": "next_billing_cycle"}},
+    {"id": "e05", "type": "conversation.ended", "time": "2026-12-15T10:02:00Z", "journey": "j_tel_3", "tx": "chat:tel_3", "channel": "chat", "team": "digital", "actor": "system", "source": "urn:fixture:telco-chat", "data": {}}
+  ],
+  "expect": {"chat:tel_3": {"label": "deferred", "state": "final", "no_effects": ["retention_value"]}}
+}

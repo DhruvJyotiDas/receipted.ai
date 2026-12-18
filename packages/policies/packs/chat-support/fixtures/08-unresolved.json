@@ -1,0 +1,125 @@
+{
+  "name": "unresolved: no authoritative record yet",
+  "description": "The transaction ended but no final authoritative record exists. It stays open with a reason and is routed for review.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "support.request.created",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_chat_support_unresolved",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "refund_assistance",
+        "requested_amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_chat_support_unresolved",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Please do this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_chat_support_unresolved",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Submitted",
+        "intent": "confirm_submitted"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_chat_support_unresolved",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_chat_support_unresolved",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "refund.completed"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_chat_support_unresolved",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:unresolved": {
+      "label": null,
+      "state": "open",
+      "pending_reason_contains": "no terminal rule matched"
+    }
+  }
+}

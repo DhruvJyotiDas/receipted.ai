@@ -1,0 +1,57 @@
+{
+  "name": "no answer with complete sources",
+  "description": "The request was never answered; the source is complete past the deadline plus grace.",
+  "industry": "insurance",
+  "watermarks": {
+    "urn:fixture:claims-assistant": "2026-12-15T12:00:00Z"
+  },
+  "events": [
+    {
+      "id": "e01",
+      "type": "claim.intake.submitted",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_insurance_no_answer",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:no_answer",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "claim_intake",
+        "claimed_amount": "1250.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_insurance_no_answer",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:no_answer",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "chat:no_answer": {
+      "label": "no_answer",
+      "state": "final",
+      "effects": {
+        "no_answer_assumed": "configured"
+      }
+    }
+  }
+}

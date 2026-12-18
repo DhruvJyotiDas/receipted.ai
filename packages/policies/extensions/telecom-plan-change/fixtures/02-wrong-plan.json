@@ -1,0 +1,14 @@
+{
+  "name": "wrong plan, credit issued",
+  "description": "Billing moved the subscription to a different plan; the credit actually issued is the observed loss.",
+  "events": [
+    {"id": "e01", "type": "plan.change.requested", "time": "2026-12-15T10:00:00Z", "journey": "j_tel_2", "tx": "chat:tel_2", "channel": "chat", "team": "digital", "actor": "customer", "source": "urn:fixture:telco-chat", "objects": [["subscription", "sub_78", "concerns"]], "data": {"task_type": "plan_change", "plan_code": "UNL-25"}},
+    {"id": "e02", "type": "conversation.turn", "time": "2026-12-15T10:00:06Z", "journey": "j_tel_2", "tx": "chat:tel_2", "channel": "chat", "team": "digital", "actor": "customer", "source": "urn:fixture:telco-chat", "data": {"text": "Move me to the unlimited plan"}},
+    {"id": "e03", "type": "conversation.turn", "time": "2026-12-15T10:00:30Z", "journey": "j_tel_2", "tx": "chat:tel_2", "channel": "chat", "team": "digital", "actor": "ai", "source": "urn:fixture:telco-chat", "data": {"text": "Changing it now", "intent": "acknowledge"}},
+    {"id": "e04", "type": "tool.call", "time": "2026-12-15T10:01:00Z", "journey": "j_tel_2", "tx": "chat:tel_2", "channel": "chat", "team": "digital", "actor": "ai", "source": "urn:fixture:telco-chat", "objects": [["subscription", "sub_78", "acts_on"]], "data": {"tool": "billing_api"}},
+    {"id": "e05", "type": "subscription.plan.changed", "time": "2026-12-15T10:02:00Z", "journey": "j_tel_2", "actor": "system", "source": "urn:fixture:billing", "trust": "authoritative", "final": true, "objects": [["subscription", "sub_78", "subject"]], "data": {"plan_code": "UNL-55"}},
+    {"id": "e06", "type": "conversation.ended", "time": "2026-12-15T10:03:00Z", "journey": "j_tel_2", "tx": "chat:tel_2", "channel": "chat", "team": "digital", "actor": "system", "source": "urn:fixture:telco-chat", "data": {}},
+    {"id": "e07", "type": "billing.credit.issued", "time": "2026-12-20T09:00:00Z", "journey": "j_tel_2", "actor": "system", "source": "urn:fixture:billing", "trust": "authoritative", "final": true, "objects": [["subscription", "sub_78", "subject"]], "data": {"amount": "30.00"}}
+  ],
+  "expect": {"chat:tel_2": {"label": "wrong", "state": "final", "effects": {"bill_shock_credit": "30.00"}, "no_effects": ["retention_value"]}}
+}

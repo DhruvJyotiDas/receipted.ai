@@ -1,0 +1,163 @@
+{
+  "name": "contradictory authoritative outcomes",
+  "description": "Two final authoritative records disagree about the same object. The transaction is disputed and needs adjudication; no label is guessed.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_contradictory_authority",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_contradictory_authority",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Please do this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_ecommerce_contradictory_authority",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_ecommerce_contradictory_authority",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_contradictory_authority",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "order.cancelled"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_ecommerce_contradictory_authority",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "order.cancelled",
+      "time": "2026-12-15T10:10:00Z",
+      "journey": "j_ecommerce_contradictory_authority",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "refund_total": "84.20"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "shipment.dispatched",
+      "time": "2026-12-15T10:11:00Z",
+      "journey": "j_ecommerce_contradictory_authority",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "reason": "authority_record"
+      }
+    }
+  ],
+  "expect": {
+    "chat:contradictory_authority": {
+      "label": null,
+      "state": "disputed"
+    }
+  }
+}

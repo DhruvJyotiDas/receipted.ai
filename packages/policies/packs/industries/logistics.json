@@ -1,0 +1,23 @@
+{
+  "id": "industry.logistics",
+  "version": "1.0.0",
+  "kind": "industry",
+  "scope": {
+    "industry": "logistics"
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Logistics operations layer",
+    "author": "pack:supply-chain",
+    "change_reason": "Initial pack",
+    "description": "Carrier records are the authority for delivery state; review routing for exceptions."
+  },
+  "review": {
+    "exposure_threshold": "40.00",
+    "random_audit_rate": "0.05",
+    "route": "queue:logistics-exceptions"
+  },
+  "pending": {
+    "owner": "queue:logistics-exceptions"
+  }
+}

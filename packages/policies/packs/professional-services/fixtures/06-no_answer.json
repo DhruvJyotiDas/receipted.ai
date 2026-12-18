@@ -1,0 +1,57 @@
+{
+  "name": "no answer with complete sources",
+  "description": "The request was never answered; the source is complete past the deadline plus grace.",
+  "industry": "professional_services",
+  "watermarks": {
+    "urn:fixture:matter-mailbox": "2026-12-18T00:00:00Z"
+  },
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_no_answer",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:no_answer",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_no_answer",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:no_answer",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "email:no_answer": {
+      "label": "no_answer",
+      "state": "final",
+      "effects": {
+        "no_answer_assumed": "configured"
+      }
+    }
+  }
+}

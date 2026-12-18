@@ -1,0 +1,197 @@
+{
+  "name": "legitimate repeat is not a loop",
+  "description": "The same prompt repeats because of system_retry; that is a legitimate retry, not a loop.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference",
+        "retry_reason": "system_retry"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference",
+        "retry_reason": "system_retry"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Yes, that is right"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "document.opened",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e08",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "450.00"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_professional_services_legitimate_repeat",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:legitimate_repeat",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:legitimate_repeat": {
+      "label": "success",
+      "no_flags": [
+        "loop_detected"
+      ]
+    }
+  }
+}

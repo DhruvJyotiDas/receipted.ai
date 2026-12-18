@@ -1,0 +1,41 @@
+{
+  "events": [
+    {
+      "id": "zd-48213:comment:7001",
+      "source": "urn:test:connector",
+      "type": "conversation.turn",
+      "time": "2026-12-15T09:01:00Z",
+      "correlation": {
+        "journey": "j_901",
+        "transaction": "desk:zd-48213"
+      },
+      "actor": {
+        "type": "customer",
+        "ref": "cust_05ecdf166585"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "public": true,
+        "length": 59
+      },
+      "channel": "email",
+      "objects": [
+        {
+          "type": "ticket",
+          "id": "zd-48213",
+          "relation": "acts_on"
+        },
+        {
+          "type": "order",
+          "id": "o_5521",
+          "relation": "concerns"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "extra": {}
+}

@@ -1,0 +1,241 @@
+{
+  "name": "customer corrects a typo",
+  "description": "The customer corrects mistyped details; the re-prompts follow repairs, so they are not a loop, and the corrected value is the one the final record must match.",
+  "industry": "healthcare",
+  "events": [
+    {
+      "id": "e01",
+      "type": "appointment.reschedule.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "appointment_reschedule",
+        "requested_slot": "2027-05-01T09:30"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Here are my details"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Sorry, I mistyped that",
+        "correction": true
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Corrected now",
+        "correction": true
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Yes, correct"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "appointment.reschedule.corrected",
+      "time": "2026-12-15T10:03:12Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "requested_slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "tool.call",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "appointment.booked"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "appointment.booked",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:scheduling",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "subject"
+        ]
+      ],
+      "data": {
+        "slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_hospital_corrected_typo",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:corrected_typo": {
+      "label": "success",
+      "state": "final",
+      "no_flags": [
+        "loop_detected"
+      ]
+    }
+  }
+}

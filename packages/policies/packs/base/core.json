@@ -1,0 +1,63 @@
+{
+  "id": "base.core",
+  "version": "1.0.0",
+  "kind": "base",
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Core outcome taxonomy and generic evidence rules",
+    "author": "platform",
+    "change_reason": "Initial release",
+    "description": "Five default labels, default precedence (wrong > success > errored > looped > no_answer), generic loop, error and no-answer detection over platform event types. Tasks add success and wrong rules."
+  },
+  "currency": "USD",
+  "rounding": {"scale": 2, "mode": "half_up"},
+  "taxonomy": {
+    "labels": ["success", "wrong", "looped", "errored", "no_answer"],
+    "precedence": ["wrong", "success", "errored", "looped", "no_answer"]
+  },
+  "link_relations": ["creates", "acts_on", "asserts"],
+  "boundary": {
+    "end_events": {"conversation.ended": "completed", "call.ended": "completed", "call.transferred": "transfer",
+                   "conversation.transferred": "transfer", "task.completed": "completed", "work.item.closed": "completed"},
+    "transfer_is_routing": true,
+    "retry_within_attempt": true
+  },
+  "facts": {
+    "loop": {
+      "op": "repetition", "turn_events": ["conversation.turn"], "actor": ["ai"], "window": 5, "min_repeats": 3,
+      "similarity_threshold": 0.72, "method": "semantic_local",
+      "expected_repeats": {"identity_verification": 2}, "legitimate_retry_reasons": ["timeout", "system_retry"]
+    },
+    "ended": {"op": "transaction", "attr": "end_reason"},
+    "had_error": {"op": "exists", "event": "task.failed"},
+    "terminal_error": {
+      "op": "sequence",
+      "first": {"event": "task.failed", "where": [{"field": "data.terminal", "op": "eq", "value": true}]},
+      "not_followed_by": {"event": ["task.succeeded", "task.retry.succeeded"]}
+    },
+    "answer_deadline": {
+      "op": "deadline",
+      "start": {"event": ["request.received", "conversation.turn"], "where": [{"field": "actor.type", "op": "eq", "value": "customer"}, {"field": "data.expects_answer", "op": "ne", "value": false}]},
+      "answer": {"event": ["conversation.turn", "response.sent"], "where": [{"field": "actor.type", "op": "in", "value": ["ai", "human"]}]},
+      "within": "PT10M",
+      "grace": "PT5M"
+    }
+  },
+  "rules": [
+    {"id": "terminal_error", "label": "errored", "when": {"fact": "terminal_error", "op": "is_true"},
+     "reason": "terminal execution failure without recovery inside the transaction"},
+    {"id": "terminal_loop", "label": "looped",
+     "when": {"all": [{"fact": "loop", "op": "is_true"}, {"fact": "ended", "op": "is_present"}]},
+     "reason": "equivalent requests without progress, then the transaction ended"},
+    {"id": "no_answer", "label": "no_answer", "when": {"fact": "answer_deadline", "op": "eq", "value": "overdue"},
+     "reason": "expected answer not received before deadline plus grace; sources complete"}
+  ],
+  "flags": [
+    {"id": "recovered_loop", "when": {"all": [{"fact": "loop", "op": "is_true"}, {"fact": "_label", "op": "eq", "value": "success"}]}},
+    {"id": "recovered_error", "when": {"all": [{"fact": "had_error", "op": "is_true"}, {"fact": "terminal_error", "op": "is_false"}]}},
+    {"id": "loop_detected", "when": {"fact": "loop", "op": "is_true"}},
+    {"id": "routed_by_transfer", "when": {"fact": "ended", "op": "eq", "value": "transfer"}}
+  ],
+  "pending": {"owner": "queue:operations-review", "review_when_ended_unmatched": true},
+  "review": {"exposure_threshold": "25.00", "random_audit_rate": "0.05", "route": "queue:operations-review"}
+}

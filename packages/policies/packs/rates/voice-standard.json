@@ -1,0 +1,8 @@
+{"id": "rc.voice-standard", "version": "1", "currency": "USD", "effective_from": "2026-01-01T00:00:00Z", "effective_to": null,
+ "scope": "tenant", "description": "Synthetic voice rates: billed in 6-second increments, 60-second minimum",
+ "items": {
+   "telephony.second": {"type": "duration", "price": "0.002", "increment_seconds": "6", "minimum_seconds": "60"},
+   "stt.second": {"type": "per_unit", "price": "0.0004"},
+   "tts.character": {"type": "per_unit", "price": "0.00005"},
+   "transfer.leg": {"type": "fixed", "price": "0.12"}
+ }}

@@ -1,0 +1,149 @@
+{
+  "name": "wrong amount or value; loss record missing",
+  "description": "The final record carries a different value than requested: wrong. The loss record has not arrived, so the observed loss is unknown rather than zero (missing-evidence path).",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_wrong_value",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_wrong_value",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Please sort this out"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_ecommerce_wrong_value",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "That is done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_ecommerce_wrong_value",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_wrong_value",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "order.cancelled"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "order.cancelled",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_ecommerce_wrong_value",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "refund_total": "48.20"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_ecommerce_wrong_value",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:wrong_value": {
+      "label": "wrong",
+      "state": "final",
+      "effects": {
+        "return_shipping": "unknown"
+      },
+      "no_effects": [
+        "closure"
+      ]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "name": "late reversal removes the closure value",
+  "description": "A success later reversed by an authoritative record: the closure value is reversed, once.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "account.address.change.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:late_reversal",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "address_update",
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:late_reversal",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this request"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:late_reversal",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Sure, I can do that for you",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:late_reversal",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:late_reversal",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {
+        "unit": "telephony.second",
+        "quantity": "120",
+        "provider": "fixture",
+        "charge_id": "call-1"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:late_reversal",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {
+        "unit": "tool.call",
+        "quantity": "1",
+        "provider": "fixture",
+        "charge_id": "tool-1"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:late_reversal",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "address.updated"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "customer.address.updated",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:crm",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "subject"
+        ]
+      ],
+      "data": {
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "call.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:late_reversal",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e10",
+      "type": "customer.address.reverted",
+      "time": "2026-12-15T12:00:00Z",
+      "journey": "j_voice_late_reversal",
+      "source": "urn:fixture:crm",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "subject"
+        ]
+      ],
+      "data": {
+        "reason": "late_reversal"
+      }
+    }
+  ],
+  "expect": {
+    "voice:late_reversal": {
+      "label": "success",
+      "effects": {
+        "address_value": "reversed"
+      }
+    }
+  }
+}

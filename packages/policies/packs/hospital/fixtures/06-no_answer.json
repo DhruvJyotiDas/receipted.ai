@@ -1,0 +1,57 @@
+{
+  "name": "no answer with complete sources",
+  "description": "The request was never answered; the source is complete past the deadline plus grace.",
+  "industry": "healthcare",
+  "watermarks": {
+    "urn:fixture:patient-portal-chat": "2026-12-15T12:00:00Z"
+  },
+  "events": [
+    {
+      "id": "e01",
+      "type": "appointment.reschedule.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_hospital_no_answer",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:no_answer",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "appointment_reschedule",
+        "requested_slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_hospital_no_answer",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:no_answer",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "chat:no_answer": {
+      "label": "no_answer",
+      "state": "final",
+      "effects": {
+        "no_answer_assumed": "configured"
+      }
+    }
+  }
+}

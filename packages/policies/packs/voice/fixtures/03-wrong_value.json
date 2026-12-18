@@ -1,0 +1,149 @@
+{
+  "name": "wrong amount or value; loss record missing",
+  "description": "The final record carries a different value than requested: wrong. The loss record has not arrived, so the observed loss is unknown rather than zero (missing-evidence path).",
+  "events": [
+    {
+      "id": "e01",
+      "type": "account.address.change.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_voice_wrong_value",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:wrong_value",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "address_update",
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_voice_wrong_value",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:wrong_value",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Please sort this out"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_voice_wrong_value",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:wrong_value",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "data": {
+        "text": "That is done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_voice_wrong_value",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:wrong_value",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_voice_wrong_value",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:wrong_value",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "address.updated"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "customer.address.updated",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_voice_wrong_value",
+      "source": "urn:fixture:crm",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "subject"
+        ]
+      ],
+      "data": {
+        "postcode": "LS14 4DY"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "call.ended",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_voice_wrong_value",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:wrong_value",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "voice:wrong_value": {
+      "label": "wrong",
+      "state": "final",
+      "effects": {
+        "returned_mail": "unknown"
+      },
+      "no_effects": [
+        "address_value"
+      ]
+    }
+  }
+}

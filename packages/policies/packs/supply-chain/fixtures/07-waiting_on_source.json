@@ -1,0 +1,52 @@
+{
+  "name": "unresolved: source coverage incomplete",
+  "description": "Same silence, but the source has not confirmed completeness. The engine waits instead of labelling no_answer (missing-evidence path).",
+  "industry": "logistics",
+  "events": [
+    {
+      "id": "e01",
+      "type": "delivery.exception.reported",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_supply_chain_waiting_on_source",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:waiting_on_source",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "delivery_exception",
+        "requested_window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_supply_chain_waiting_on_source",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:waiting_on_source",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "chat:waiting_on_source": {
+      "label": null,
+      "state": "waiting",
+      "pending_reason_contains": "source coverage incomplete"
+    }
+  }
+}

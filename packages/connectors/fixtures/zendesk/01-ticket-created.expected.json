@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "id": "zd-48213:created",
+      "source": "urn:test:connector",
+      "type": "work.item.opened",
+      "time": "2026-12-15T09:00:00Z",
+      "correlation": {
+        "journey": "j_901",
+        "transaction": "desk:zd-48213"
+      },
+      "actor": {
+        "type": "human",
+        "ref": "wkr_65a000075169",
+        "role": "support_specialist"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "queue": "refunds",
+        "task_type": "refund_assistance"
+      },
+      "channel": "service_desk",
+      "team": "tier2",
+      "objects": [
+        {
+          "type": "ticket",
+          "id": "zd-48213",
+          "relation": "creates"
+        },
+        {
+          "type": "order",
+          "id": "o_5521",
+          "relation": "concerns"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "extra": {}
+}

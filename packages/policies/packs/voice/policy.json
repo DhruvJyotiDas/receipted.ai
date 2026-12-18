@@ -1,0 +1,261 @@
+{
+  "id": "voice.address-update",
+  "version": "1.0.0",
+  "kind": "task",
+  "extends": [
+    "base.core"
+  ],
+  "scope": {
+    "task_type": "address_update"
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Voice: postal address update",
+    "author": "pack:voice",
+    "change_reason": "Initial pack",
+    "description": "Update one account's postal address on a call. Success needs a final CRM update whose postcode matches what the caller confirmed (after any spelling correction). An update claim contradicted by a final CRM rejection is wrong. Speech-recognition re-prompts are legitimate repeats.",
+    "example_inputs": "examples/raw-events.jsonl",
+    "fixtures": "fixtures/*.json",
+    "synthetic": true
+  },
+  "facts": {
+    "requested_value": {
+      "op": "latest",
+      "event": [
+        "account.address.change.requested",
+        "account.address.change.corrected"
+      ],
+      "field": "data.postcode",
+      "scope": "transaction"
+    },
+    "completed_value": {
+      "op": "latest",
+      "event": "customer.address.updated",
+      "field": "data.postcode",
+      "scope": "linked",
+      "where": [
+        {
+          "field": "trust",
+          "op": "eq",
+          "value": "authoritative"
+        },
+        {
+          "field": "final",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "completed_correctly": {
+      "op": "compare",
+      "cmp": "eq",
+      "left": {
+        "op": "latest",
+        "event": "customer.address.updated",
+        "field": "data.postcode",
+        "scope": "linked",
+        "where": [
+          {
+            "field": "trust",
+            "op": "eq",
+            "value": "authoritative"
+          },
+          {
+            "field": "final",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "right": {
+        "op": "latest",
+        "event": [
+          "account.address.change.requested",
+          "account.address.change.corrected"
+        ],
+        "field": "data.postcode",
+        "scope": "transaction"
+      }
+    },
+    "completed_wrong_value": {
+      "op": "compare",
+      "cmp": "ne",
+      "left": {
+        "op": "latest",
+        "event": "customer.address.updated",
+        "field": "data.postcode",
+        "scope": "linked",
+        "where": [
+          {
+            "field": "trust",
+            "op": "eq",
+            "value": "authoritative"
+          },
+          {
+            "field": "final",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "right": {
+        "op": "latest",
+        "event": [
+          "account.address.change.requested",
+          "account.address.change.corrected"
+        ],
+        "field": "data.postcode",
+        "scope": "transaction"
+      }
+    },
+    "contradicted": {
+      "op": "contradiction",
+      "assertion": {
+        "event": "assistant.assertion",
+        "claim_field": "data.claim",
+        "object_type": "customer_account"
+      },
+      "contradicts": {
+        "address.updated": [
+          "customer.address.update.rejected"
+        ]
+      },
+      "confirms": {
+        "address.updated": [
+          "customer.address.updated"
+        ]
+      },
+      "require_final": true,
+      "trust": [
+        "authoritative"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "contradicted_claim",
+      "label": "wrong",
+      "when": {
+        "fact": "contradicted",
+        "op": "is_true"
+      },
+      "reason": "an asserted address.updated is contradicted by a final authoritative customer.address.update.rejected"
+    },
+    {
+      "id": "wrong_value",
+      "label": "wrong",
+      "when": {
+        "fact": "completed_wrong_value",
+        "op": "is_true"
+      },
+      "reason": "final customer.address.updated postcode differs from the requested postcode"
+    },
+    {
+      "id": "verified_completion",
+      "label": "success",
+      "when": {
+        "fact": "completed_correctly",
+        "op": "is_true"
+      },
+      "reason": "final authoritative customer.address.updated matches the requested postcode"
+    }
+  ],
+  "conflict_facts": [
+    "contradicted"
+  ],
+  "effects": [
+    {
+      "id": "returned_mail",
+      "label": "wrong",
+      "kind": "loss",
+      "basis": "observed",
+      "scope": "transaction",
+      "amount_from": {
+        "event": "mail.returned.charged",
+        "field": "data.amount",
+        "scope": "linked"
+      },
+      "description": "Returned-mail handling actually charged after a wrong address was saved"
+    },
+    {
+      "id": "address_value",
+      "label": "success",
+      "kind": "benefit",
+      "basis": "modelled",
+      "scope": "journey",
+      "amount": "2.50",
+      "estimate": {
+        "rationale": "Signed-off value of a correct address update (avoided returned mail and repeat call)",
+        "owner": "finance:customer-operations",
+        "evidence_period": "2026-Q3",
+        "bounds": [
+          "1.50",
+          "4.00"
+        ],
+        "expires": "2027-06-30",
+        "method": "returned-mail study (synthetic)"
+      },
+      "reversed_by": {
+        "event": "customer.address.reverted",
+        "scope": "linked"
+      },
+      "description": "Value assigned once per journey to the transaction that achieved it (convention, not causation)"
+    },
+    {
+      "id": "friction_loop",
+      "label": "looped",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "1.00",
+      "estimate": {
+        "rationale": "Assumed friction from a repetition loop; not observed"
+      }
+    },
+    {
+      "id": "errored_assumed",
+      "label": "errored",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "2.00",
+      "estimate": {
+        "rationale": "Assumed cost of a failed attempt; not observed"
+      }
+    },
+    {
+      "id": "no_answer_assumed",
+      "label": "no_answer",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "1.50",
+      "estimate": {
+        "rationale": "Assumed cost of an unanswered request; not observed"
+      }
+    }
+  ],
+  "rate_cards": [
+    "rc.llm-standard",
+    "rc.voice-standard",
+    "rc.labour-2026"
+  ],
+  "labour_roles": [
+    "support_specialist"
+  ],
+  "units": [
+    "telephony.second",
+    "transfer.leg",
+    "tool.call",
+    "llm.input_token",
+    "llm.output_token"
+  ],
+  "required_evidence": [
+    "account.address.change.requested",
+    "customer.address.updated|customer.address.update.rejected"
+  ],
+  "review": {
+    "exposure_threshold": "25.00",
+    "random_audit_rate": "0.05"
+  }
+}

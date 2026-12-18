@@ -1,0 +1,150 @@
+{
+  "name": "wrong amount or value; loss record missing",
+  "description": "The final record carries a different value than requested: wrong. The loss record has not arrived, so the observed loss is unknown rather than zero (missing-evidence path).",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_wrong_value",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:wrong_value",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_wrong_value",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:wrong_value",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Please sort this out"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_wrong_value",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:wrong_value",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "That is done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "document.opened",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_wrong_value",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:wrong_value",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e05",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_wrong_value",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:wrong_value",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_wrong_value",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "540.00"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_professional_services_wrong_value",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:wrong_value",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:wrong_value": {
+      "label": "wrong",
+      "state": "final",
+      "effects": {
+        "fee_written_off": "unknown"
+      },
+      "no_effects": [
+        "review_value"
+      ]
+    }
+  }
+}

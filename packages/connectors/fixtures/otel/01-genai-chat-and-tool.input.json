@@ -1,0 +1,128 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "support-bot"
+            }
+          },
+          {
+            "key": "troi.channel",
+            "value": {
+              "stringValue": "chat"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "spans": [
+            {
+              "traceId": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "spanId": "b1b1b1b1b1b1b1b1",
+              "startTimeUnixNano": "1797325200000000000",
+              "endTimeUnixNano": "1797325201200000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "synthetic-llm"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "model-x"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1840"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "212"
+                  }
+                },
+                {
+                  "key": "gen_ai.conversation.id",
+                  "value": {
+                    "stringValue": "conv_77"
+                  }
+                },
+                {
+                  "key": "troi.journey",
+                  "value": {
+                    "stringValue": "j_903"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "spanId": "b2b2b2b2b2b2b2b2",
+              "startTimeUnixNano": "1797325201300000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_order"
+                  }
+                },
+                {
+                  "key": "troi.transaction",
+                  "value": {
+                    "stringValue": "chat:conv_77"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "refund-agent"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+              "spanId": "b3b3b3b3b3b3b3b3",
+              "startTimeUnixNano": "1797325200000000000",
+              "attributes": [
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "10"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

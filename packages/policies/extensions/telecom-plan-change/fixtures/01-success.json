@@ -1,0 +1,14 @@
+{
+  "name": "plan changed as requested",
+  "description": "Final billing record matches the requested plan: success with the modelled retention value.",
+  "events": [
+    {"id": "e01", "type": "plan.change.requested", "time": "2026-12-15T10:00:00Z", "journey": "j_tel_1", "tx": "chat:tel_1", "channel": "chat", "team": "digital", "actor": "customer", "source": "urn:fixture:telco-chat", "objects": [["subscription", "sub_77", "concerns"]], "data": {"task_type": "plan_change", "plan_code": "UNL-25"}},
+    {"id": "e02", "type": "conversation.turn", "time": "2026-12-15T10:00:06Z", "journey": "j_tel_1", "tx": "chat:tel_1", "channel": "chat", "team": "digital", "actor": "customer", "source": "urn:fixture:telco-chat", "data": {"text": "Move me to the unlimited plan"}},
+    {"id": "e03", "type": "conversation.turn", "time": "2026-12-15T10:00:30Z", "journey": "j_tel_1", "tx": "chat:tel_1", "channel": "chat", "team": "digital", "actor": "ai", "source": "urn:fixture:telco-chat", "data": {"text": "Changing it now", "intent": "acknowledge"}},
+    {"id": "e04", "type": "tool.call", "time": "2026-12-15T10:01:00Z", "journey": "j_tel_1", "tx": "chat:tel_1", "channel": "chat", "team": "digital", "actor": "ai", "source": "urn:fixture:telco-chat", "objects": [["subscription", "sub_77", "acts_on"]], "data": {"tool": "billing_api"}},
+    {"id": "e05", "type": "usage.recorded", "time": "2026-12-15T10:01:00Z", "journey": "j_tel_1", "tx": "chat:tel_1", "channel": "chat", "team": "digital", "actor": "system", "source": "urn:fixture:telco-chat", "data": {"unit": "tool.call", "quantity": "2", "provider": "fixture", "charge_id": "tool-1"}},
+    {"id": "e06", "type": "subscription.plan.changed", "time": "2026-12-15T10:02:00Z", "journey": "j_tel_1", "actor": "system", "source": "urn:fixture:billing", "trust": "authoritative", "final": true, "objects": [["subscription", "sub_77", "subject"]], "data": {"plan_code": "UNL-25"}},
+    {"id": "e07", "type": "conversation.ended", "time": "2026-12-15T10:03:00Z", "journey": "j_tel_1", "tx": "chat:tel_1", "channel": "chat", "team": "digital", "actor": "system", "source": "urn:fixture:telco-chat", "data": {}}
+  ],
+  "expect": {"chat:tel_1": {"label": "success", "state": "final", "handling_cost": "0.04", "effects": {"retention_value": "configured"}}}
+}

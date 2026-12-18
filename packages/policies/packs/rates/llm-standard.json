@@ -1,0 +1,10 @@
+{"id": "rc.llm-standard", "version": "1", "currency": "USD", "effective_from": "2026-01-01T00:00:00Z", "effective_to": null,
+ "scope": "tenant", "description": "Synthetic contract rates for model and tool usage (illustrative, not a vendor price list)",
+ "items": {
+   "llm.input_token": {"type": "per_unit", "price": "3.00", "per": "1000000"},
+   "llm.output_token": {"type": "per_unit", "price": "15.00", "per": "1000000"},
+   "llm.cached_token": {"type": "per_unit", "price": "0.30", "per": "1000000"},
+   "tool.call": {"type": "per_unit", "price": "0.02"},
+   "api.request": {"type": "per_unit", "price": "0.0004"},
+   "evaluation.judge_call": {"type": "per_unit", "price": "0.002"}
+ }}

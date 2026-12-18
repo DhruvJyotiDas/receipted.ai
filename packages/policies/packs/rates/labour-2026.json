@@ -1,0 +1,12 @@
+{"id": "rc.labour-2026", "version": "1", "currency": "USD", "effective_from": "2026-01-01T00:00:00Z", "effective_to": null,
+ "scope": "tenant", "kind": "labour", "masked": true,
+ "description": "Approved fully loaded hourly role rates (synthetic). Role-level only; never per person.",
+ "items": {
+   "role:support_specialist": {"type": "per_unit", "price": "24.00"},
+   "role:claims_admin": {"type": "per_unit", "price": "30.00"},
+   "role:scheduler": {"type": "per_unit", "price": "22.00"},
+   "role:dispatcher": {"type": "per_unit", "price": "26.00"},
+   "role:senior_reviewer": {"type": "per_unit", "price": "32.00"},
+   "role:merchandiser": {"type": "per_unit", "price": "20.00"},
+   "role:quality_reviewer": {"type": "per_unit", "price": "28.00"}
+ }}

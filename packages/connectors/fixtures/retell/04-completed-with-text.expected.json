@@ -1,0 +1,162 @@
+{
+  "events": [
+    {
+      "id": "call_syn_04:start",
+      "source": "urn:test:connector",
+      "type": "call.started",
+      "time": "2026-12-15T09:00:00Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_04"
+      },
+      "actor": {
+        "type": "customer"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "direction": "inbound",
+        "task_type": "address_update"
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_04",
+          "relation": "creates"
+        },
+        {
+          "type": "order",
+          "id": "o_6001",
+          "relation": "concerns"
+        }
+      ],
+      "sequence": 0
+    },
+    {
+      "id": "call_syn_04:turn:1",
+      "source": "urn:test:connector",
+      "type": "conversation.turn",
+      "time": "2026-12-15T09:00:00.400000Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_04"
+      },
+      "actor": {
+        "type": "ai",
+        "ref": "agent_voice_refunds"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "length": 37,
+        "text": "Hello, this is a synthetic assistant."
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_04",
+          "relation": "acts_on"
+        }
+      ],
+      "sequence": 1
+    },
+    {
+      "id": "call_syn_04:turn:2",
+      "source": "urn:test:connector",
+      "type": "conversation.turn",
+      "time": "2026-12-15T09:00:03.200000Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_04"
+      },
+      "actor": {
+        "type": "customer"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "length": 37,
+        "text": "I need to change my delivery address."
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_04",
+          "relation": "acts_on"
+        }
+      ],
+      "sequence": 2
+    },
+    {
+      "id": "call_syn_04:turn:3",
+      "source": "urn:test:connector",
+      "type": "conversation.turn",
+      "time": "2026-12-15T09:00:03.200000Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_04"
+      },
+      "actor": {
+        "type": "ai",
+        "ref": "agent_voice_refunds"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "length": 32,
+        "text": "Transferring you to a colleague."
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_04",
+          "relation": "acts_on"
+        }
+      ],
+      "sequence": 3
+    },
+    {
+      "id": "call_syn_04:end",
+      "source": "urn:test:connector",
+      "type": "call.ended",
+      "time": "2026-12-15T09:03:05Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_04"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "reason": "agent_hangup"
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_04",
+          "relation": "acts_on"
+        }
+      ],
+      "sequence": 10000
+    }
+  ],
+  "skipped": [],
+  "extra": {}
+}

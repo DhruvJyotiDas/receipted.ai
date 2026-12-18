@@ -1,0 +1,33 @@
+{
+  "events": [
+    {
+      "id": "zd-48213:created",
+      "source": "urn:test:connector",
+      "type": "work.item.opened",
+      "time": "2026-12-15T09:00:00Z",
+      "correlation": {
+        "transaction": "desk:zd-48213"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "queue": "default"
+      },
+      "channel": "service_desk",
+      "objects": [
+        {
+          "type": "ticket",
+          "id": "zd-48213",
+          "relation": "creates"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "extra": {}
+}

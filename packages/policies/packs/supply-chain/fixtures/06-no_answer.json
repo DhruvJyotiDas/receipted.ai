@@ -1,0 +1,57 @@
+{
+  "name": "no answer with complete sources",
+  "description": "The request was never answered; the source is complete past the deadline plus grace.",
+  "industry": "logistics",
+  "watermarks": {
+    "urn:fixture:delivery-assistant": "2026-12-15T12:00:00Z"
+  },
+  "events": [
+    {
+      "id": "e01",
+      "type": "delivery.exception.reported",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_supply_chain_no_answer",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:no_answer",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "delivery_exception",
+        "requested_window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_supply_chain_no_answer",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:no_answer",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "chat:no_answer": {
+      "label": "no_answer",
+      "state": "final",
+      "effects": {
+        "no_answer_assumed": "configured"
+      }
+    }
+  }
+}

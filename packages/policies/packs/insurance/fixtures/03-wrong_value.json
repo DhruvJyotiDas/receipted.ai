@@ -1,0 +1,150 @@
+{
+  "name": "wrong amount or value; loss record missing",
+  "description": "The final record carries a different value than requested: wrong. The loss record has not arrived, so the observed loss is unknown rather than zero (missing-evidence path).",
+  "industry": "insurance",
+  "events": [
+    {
+      "id": "e01",
+      "type": "claim.intake.submitted",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_insurance_wrong_value",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "claim_intake",
+        "claimed_amount": "1250.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_insurance_wrong_value",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "data": {
+        "text": "Please sort this out"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_insurance_wrong_value",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "data": {
+        "text": "That is done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_insurance_wrong_value",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_insurance_wrong_value",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "claim.registered"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "claim.registered",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_insurance_wrong_value",
+      "source": "urn:fixture:claims-core",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "subject"
+        ]
+      ],
+      "data": {
+        "claimed_amount": "1520.00"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_insurance_wrong_value",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:wrong_value": {
+      "label": "wrong",
+      "state": "final",
+      "effects": {
+        "claim_rework": "unknown"
+      },
+      "no_effects": [
+        "intake_value"
+      ]
+    }
+  }
+}

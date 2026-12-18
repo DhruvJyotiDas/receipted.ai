@@ -1,0 +1,18 @@
+{
+  "description": "Example raw inputs for the insurance pack in the ingestion envelope format. Synthetic data only.",
+  "industry": "insurance",
+  "sources": [
+    {
+      "name": "urn:fixture:claims-assistant",
+      "max_trust": "reported"
+    },
+    {
+      "name": "urn:fixture:claims-core",
+      "max_trust": "authoritative"
+    }
+  ],
+  "expected_labels": {
+    "chat:success": "success",
+    "chat:contradicted": "wrong"
+  }
+}

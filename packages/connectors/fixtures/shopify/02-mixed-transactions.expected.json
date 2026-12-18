@@ -1,0 +1,81 @@
+{
+  "events": [
+    {
+      "id": "shp-txn-990002",
+      "source": "urn:test:connector",
+      "type": "payment.refund.pending",
+      "time": "2026-12-15T09:40:00Z",
+      "correlation": {
+        "journey": "j_901"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "authoritative",
+        "final": false
+      },
+      "data": {
+        "amount": "12.5",
+        "currency": "EUR",
+        "processor_ref": "990002"
+      },
+      "objects": [
+        {
+          "type": "refund",
+          "id": "rf_901",
+          "relation": "subject"
+        },
+        {
+          "type": "order",
+          "id": "o_5521",
+          "relation": "concerns"
+        }
+      ]
+    },
+    {
+      "id": "shp-txn-990005",
+      "source": "urn:test:connector",
+      "type": "payment.refund.failed",
+      "time": "2026-12-15T10:00:00Z",
+      "correlation": {
+        "journey": "j_901"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "authoritative",
+        "final": true
+      },
+      "data": {
+        "amount": "12.50",
+        "currency": "EUR",
+        "processor_ref": "990005"
+      },
+      "objects": [
+        {
+          "type": "refund",
+          "id": "rf_901",
+          "relation": "subject"
+        },
+        {
+          "type": "order",
+          "id": "o_5521",
+          "relation": "concerns"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "reason": "transaction kind 'sale' ignored",
+      "id": 990003
+    },
+    {
+      "reason": "unknown status 'voided'",
+      "id": 990004
+    }
+  ],
+  "extra": {}
+}

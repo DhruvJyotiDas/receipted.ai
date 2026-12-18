@@ -1,0 +1,17 @@
+{
+  "name": "@troi/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for Transaction ROI event ingestion (batching, retries, idempotency, receipts).",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/sdk.test.mjs"
+  },
+  "devDependencies": {"typescript": "^5.6.0"},
+  "license": "UNLICENSED",
+  "private": true
+}

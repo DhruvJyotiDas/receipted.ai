@@ -1,0 +1,28 @@
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+var/
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Node / web
+node_modules/
+apps/web/dist/
+packages/sdk-ts/dist/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

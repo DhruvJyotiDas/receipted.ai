@@ -1,0 +1,57 @@
+{
+  "name": "no answer with complete sources",
+  "description": "The request was never answered; the source is complete past the deadline plus grace.",
+  "watermarks": {
+    "urn:fixture:chatbot": "2026-12-15T12:00:00Z"
+  },
+  "events": [
+    {
+      "id": "e01",
+      "type": "support.request.created",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_chat_support_no_answer",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:no_answer",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "refund_assistance",
+        "requested_amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_chat_support_no_answer",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:no_answer",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "chat:no_answer": {
+      "label": "no_answer",
+      "state": "final",
+      "effects": {
+        "no_answer_assumed": "configured"
+      }
+    }
+  }
+}

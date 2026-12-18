@@ -1,0 +1,184 @@
+{
+  "name": "handled by a person only",
+  "description": "A person handles the task with no AI. Labour is priced by role (support_specialist) from active time only; waiting time is excluded.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "support.request.created",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "refund_assistance",
+        "requested_amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "I would like a person to handle this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "data": {
+        "text": "I will take this",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "work.interval",
+      "time": "2026-12-15T10:20:00Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "human",
+      "role": "support_specialist",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:01:00Z",
+        "end": "2026-12-15T10:16:00Z",
+        "state": "active"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "work.interval",
+      "time": "2026-12-15T10:40:00Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "human",
+      "role": "support_specialist",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:16:00Z",
+        "end": "2026-12-15T10:26:00Z",
+        "state": "waiting"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "case.updated",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "refund.completed"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "payment.refund.settled",
+      "time": "2026-12-15T10:30:00Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:processor",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "subject"
+        ]
+      ],
+      "data": {
+        "amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:31:00Z",
+      "journey": "j_chat_support_human_handled",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:human_handled": {
+      "label": "success",
+      "handling_cost": "6.00"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "unresolved: source coverage incomplete",
+  "description": "Same silence, but the source has not confirmed completeness. The engine waits instead of labelling no_answer (missing-evidence path).",
+  "industry": "healthcare",
+  "events": [
+    {
+      "id": "e01",
+      "type": "appointment.reschedule.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_hospital_waiting_on_source",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:waiting_on_source",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "appointment_reschedule",
+        "requested_slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_hospital_waiting_on_source",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:waiting_on_source",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "chat:waiting_on_source": {
+      "label": null,
+      "state": "waiting",
+      "pending_reason_contains": "source coverage incomplete"
+    }
+  }
+}

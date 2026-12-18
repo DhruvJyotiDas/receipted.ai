@@ -1,0 +1,39 @@
+{
+  "events": [
+    {
+      "id": "shp-txn-990001",
+      "source": "urn:test:connector",
+      "type": "payment.refund.settled",
+      "time": "2026-12-15T09:41:10Z",
+      "correlation": {
+        "journey": "j_901"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "authoritative",
+        "final": true
+      },
+      "data": {
+        "amount": "40.00",
+        "currency": "USD",
+        "processor_ref": "990001"
+      },
+      "objects": [
+        {
+          "type": "refund",
+          "id": "rf_901",
+          "relation": "subject"
+        },
+        {
+          "type": "order",
+          "id": "o_5521",
+          "relation": "concerns"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "extra": {}
+}

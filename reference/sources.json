@@ -1,0 +1,194 @@
+[
+  {
+    "title": "FlowX.AI • ROI Hub",
+    "url": "https://www.flowx.ai/platform/roi-hub"
+  },
+  {
+    "title": "FlowX.AI • VERA paper",
+    "url": "https://research.flowx.ai/papers/vera.pdf#page=4"
+  },
+  {
+    "title": "SAS • Individual transaction profitability",
+    "url": "https://documentation.sas.com/api/collections/prftmncdc/2.42/docsets/prftmngs/content/prftmngs.pdf?locale=en#page=7"
+  },
+  {
+    "title": "IBM • Human and automation costs",
+    "url": "https://www.ibm.com/docs/en/process-mining/2.2.0?topic=settings-role-costs"
+  },
+  {
+    "title": "Microsoft • Case metrics & loops",
+    "url": "https://learn.microsoft.com/en-us/power-automate/minit/case-overview-statistics"
+  },
+  {
+    "title": "Celonis • Payment term app",
+    "url": "https://docs.celonis.com/en/editing-views-for-the-object-centric-payment-term-checker-app.html"
+  },
+  {
+    "title": "Dynatrace • Business Flow",
+    "url": "https://docs.dynatrace.com/docs/observe/business-observability/business-flow"
+  },
+  {
+    "title": "UiPath • Business ROI Queues",
+    "url": "https://docs.uipath.com/insights/automation-suite/2024.10/user-guide/business-roi-queues"
+  },
+  {
+    "title": "Microsoft • Copilot Studio savings",
+    "url": "https://learn.microsoft.com/microsoft-copilot-studio/analytics-cost-savings"
+  },
+  {
+    "title": "Oracle • Agent value",
+    "url": "https://docs.oracle.com/en/cloud/saas/fusion-ai/26b/aiaas/view-the-measured-value-of-agents.html"
+  },
+  {
+    "title": "CloudZero • Unit economics",
+    "url": "https://docs.cloudzero.com/docs/unit-economics"
+  },
+  {
+    "title": "Skan • Cost per successful task",
+    "url": "https://www.skan.ai/blogs/process-metrics-for-ai-agents"
+  },
+  {
+    "title": "Langfuse • Metrics",
+    "url": "https://langfuse.com/docs/metrics/overview"
+  },
+  {
+    "title": "Langfuse • Cost tracking",
+    "url": "https://langfuse.com/docs/observability/features/token-and-cost-tracking"
+  },
+  {
+    "title": "LangSmith • Cost tracking",
+    "url": "https://docs.langchain.com/langsmith/cost-tracking"
+  },
+  {
+    "title": "Intercom • Fin reporting",
+    "url": "https://www.intercom.com/help/en/articles/7837533-fin-ai-agent-reporting"
+  },
+  {
+    "title": "Retell • Get Call",
+    "url": "https://docs.retellai.com/api-references/get-call"
+  },
+  {
+    "title": "Vapi • Scorecards",
+    "url": "https://docs.vapi.ai/observability/scorecard-quickstart"
+  },
+  {
+    "title": "Decagon • Experiment Hub",
+    "url": "https://webflow2.decagon.ai/blog/experiment-hub"
+  },
+  {
+    "title": "LLM-CostOps • Project README",
+    "url": "https://github.com/LLM-Dev-Ops/cost-ops"
+  },
+  {
+    "title": "OpenMeter • Metering",
+    "url": "https://openmeter.io/docs/metering/guides/best-practices"
+  },
+  {
+    "title": "OpenCost • Allocation",
+    "url": "https://opencost.io/docs/specification/"
+  },
+  {
+    "title": "Shopify • Refund creation",
+    "url": "https://shopify.dev/docs/api/webhooks/2026-01"
+  },
+  {
+    "title": "Shopify • Refund processing",
+    "url": "https://shopify.dev/docs/api/admin-graphql/latest/objects/Refund"
+  },
+  {
+    "title": "OCEL 2.0 • Relationships",
+    "url": "https://www.ocel-standard.org/"
+  },
+  {
+    "title": "Time-driven costing study",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25363431/"
+  },
+  {
+    "title": "FOCUS • Effective Cost",
+    "url": "https://focus.finops.org/docs/specification/v1-4/columns/cost-and-usage/effective-cost/"
+  },
+  {
+    "title": "FinOps Foundation • Unit costs",
+    "url": "https://www.finops.org/pro/unit-economics-playbook-calculate-the-unit-cost/"
+  },
+  {
+    "title": "Yao et al. • τ-bench",
+    "url": "https://arxiv.org/abs/2406.12045"
+  },
+  {
+    "title": "Zheng et al. • Judge bias",
+    "url": "https://arxiv.org/abs/2306.05685"
+  },
+  {
+    "title": "CEL • Language",
+    "url": "https://cel.dev/"
+  },
+  {
+    "title": "OPA • Configuration",
+    "url": "https://www.openpolicyagent.org/docs/configuration"
+  },
+  {
+    "title": "OpenTelemetry • Sampling",
+    "url": "https://opentelemetry.io/docs/concepts/sampling/"
+  },
+  {
+    "title": "OpenTelemetry • GenAI",
+    "url": "https://opentelemetry.io/blog/2026/genai-observability/"
+  },
+  {
+    "title": "CloudEvents • Event contract",
+    "url": "https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md?plain=1"
+  },
+  {
+    "title": "Zendesk • Ticket metric events",
+    "url": "https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_metric_events/"
+  },
+  {
+    "title": "Zendesk • Time tracking",
+    "url": "https://support.zendesk.com/hc/en-us/articles/4408828227098-Setting-up-the-Time-Tracking-app?page=1"
+  },
+  {
+    "title": "Stripe • Webhook delivery",
+    "url": "https://docs.stripe.com/webhooks"
+  },
+  {
+    "title": "PostgreSQL • Numeric types",
+    "url": "https://www.postgresql.org/docs/current/datatype-numeric.html"
+  },
+  {
+    "title": "PostgreSQL • Queue semantics",
+    "url": "https://www.postgresql.org/docs/current/sql-select.html"
+  },
+  {
+    "title": "Temporal • Durable execution",
+    "url": "https://docs.temporal.io/durable-execution"
+  },
+  {
+    "title": "DuckDB • Parquet",
+    "url": "https://duckdb.org/docs/data/parquet"
+  },
+  {
+    "title": "PM4Py • Licensing",
+    "url": "https://processintelligence.solutions/pm4py/"
+  },
+  {
+    "title": "OpenTelemetry • Sensitive data",
+    "url": "https://opentelemetry.io/docs/security/handling-sensitive-data/"
+  },
+  {
+    "title": "PostgreSQL • Row security",
+    "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+  },
+  {
+    "title": "OWASP • Prompt injection",
+    "url": "https://genai.owasp.org/glossary/prompt-injection/"
+  },
+  {
+    "title": "4TU • BPI Challenge",
+    "url": "https://community.data.4tu.nl/2019/11/22/bpi-challenge-making-available-data-from-industry-and-organizations-to-advance-in-the-field-of-process-analytics/"
+  },
+  {
+    "title": "Microsoft Research • Sample ratio mismatch",
+    "url": "https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/?lang=zh-cn"
+  }
+]

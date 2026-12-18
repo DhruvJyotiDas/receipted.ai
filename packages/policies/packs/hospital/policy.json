@@ -1,0 +1,260 @@
+{
+  "id": "hospital.appointment-reschedule",
+  "version": "1.0.0",
+  "kind": "task",
+  "extends": [
+    "base.core"
+  ],
+  "scope": {
+    "task_type": "appointment_reschedule"
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Hospital: outpatient appointment rescheduling",
+    "author": "pack:hospital",
+    "change_reason": "Initial pack",
+    "description": "Move one outpatient appointment to the requested slot. Success needs a final scheduling-system booking for exactly the requested slot. A booking claim contradicted by a final booking failure is wrong. Synthetic scheduling data only: no clinical content.",
+    "example_inputs": "examples/raw-events.jsonl",
+    "fixtures": "fixtures/*.json",
+    "synthetic": true
+  },
+  "facts": {
+    "requested_value": {
+      "op": "latest",
+      "event": [
+        "appointment.reschedule.requested",
+        "appointment.reschedule.corrected"
+      ],
+      "field": "data.requested_slot",
+      "scope": "transaction"
+    },
+    "completed_value": {
+      "op": "latest",
+      "event": "appointment.booked",
+      "field": "data.slot",
+      "scope": "linked",
+      "where": [
+        {
+          "field": "trust",
+          "op": "eq",
+          "value": "authoritative"
+        },
+        {
+          "field": "final",
+          "op": "eq",
+          "value": true
+        }
+      ]
+    },
+    "completed_correctly": {
+      "op": "compare",
+      "cmp": "eq",
+      "left": {
+        "op": "latest",
+        "event": "appointment.booked",
+        "field": "data.slot",
+        "scope": "linked",
+        "where": [
+          {
+            "field": "trust",
+            "op": "eq",
+            "value": "authoritative"
+          },
+          {
+            "field": "final",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "right": {
+        "op": "latest",
+        "event": [
+          "appointment.reschedule.requested",
+          "appointment.reschedule.corrected"
+        ],
+        "field": "data.requested_slot",
+        "scope": "transaction"
+      }
+    },
+    "completed_wrong_value": {
+      "op": "compare",
+      "cmp": "ne",
+      "left": {
+        "op": "latest",
+        "event": "appointment.booked",
+        "field": "data.slot",
+        "scope": "linked",
+        "where": [
+          {
+            "field": "trust",
+            "op": "eq",
+            "value": "authoritative"
+          },
+          {
+            "field": "final",
+            "op": "eq",
+            "value": true
+          }
+        ]
+      },
+      "right": {
+        "op": "latest",
+        "event": [
+          "appointment.reschedule.requested",
+          "appointment.reschedule.corrected"
+        ],
+        "field": "data.requested_slot",
+        "scope": "transaction"
+      }
+    },
+    "contradicted": {
+      "op": "contradiction",
+      "assertion": {
+        "event": "assistant.assertion",
+        "claim_field": "data.claim",
+        "object_type": "appointment"
+      },
+      "contradicts": {
+        "appointment.booked": [
+          "appointment.booking.failed"
+        ]
+      },
+      "confirms": {
+        "appointment.booked": [
+          "appointment.booked"
+        ]
+      },
+      "require_final": true,
+      "trust": [
+        "authoritative"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "contradicted_claim",
+      "label": "wrong",
+      "when": {
+        "fact": "contradicted",
+        "op": "is_true"
+      },
+      "reason": "an asserted appointment.booked is contradicted by a final authoritative appointment.booking.failed"
+    },
+    {
+      "id": "wrong_value",
+      "label": "wrong",
+      "when": {
+        "fact": "completed_wrong_value",
+        "op": "is_true"
+      },
+      "reason": "final appointment.booked slot differs from the requested requested_slot"
+    },
+    {
+      "id": "verified_completion",
+      "label": "success",
+      "when": {
+        "fact": "completed_correctly",
+        "op": "is_true"
+      },
+      "reason": "final authoritative appointment.booked matches the requested requested_slot"
+    }
+  ],
+  "conflict_facts": [
+    "contradicted"
+  ],
+  "effects": [
+    {
+      "id": "fee_waived",
+      "label": "wrong",
+      "kind": "loss",
+      "basis": "observed",
+      "scope": "transaction",
+      "amount_from": {
+        "event": "fee.waived",
+        "field": "data.amount",
+        "scope": "linked"
+      },
+      "description": "Missed-appointment fee actually waived because the patient was given a wrong slot"
+    },
+    {
+      "id": "rebooking_value",
+      "label": "success",
+      "kind": "benefit",
+      "basis": "modelled",
+      "scope": "journey",
+      "amount": "4.00",
+      "estimate": {
+        "rationale": "Signed-off value of a correctly rebooked appointment (avoided scheduler call-back)",
+        "owner": "finance:patient-access",
+        "evidence_period": "2026-Q3",
+        "bounds": [
+          "3.00",
+          "6.00"
+        ],
+        "expires": "2027-06-30",
+        "method": "call-back volume study (synthetic)"
+      },
+      "reversed_by": {
+        "event": "appointment.cancelled",
+        "scope": "linked"
+      },
+      "description": "Value assigned once per journey to the transaction that achieved it (convention, not causation)"
+    },
+    {
+      "id": "friction_loop",
+      "label": "looped",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "1.00",
+      "estimate": {
+        "rationale": "Assumed friction from a repetition loop; not observed"
+      }
+    },
+    {
+      "id": "errored_assumed",
+      "label": "errored",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "2.00",
+      "estimate": {
+        "rationale": "Assumed cost of a failed attempt; not observed"
+      }
+    },
+    {
+      "id": "no_answer_assumed",
+      "label": "no_answer",
+      "kind": "loss",
+      "basis": "scenario",
+      "scope": "transaction",
+      "amount": "2.00",
+      "estimate": {
+        "rationale": "Assumed cost of an unanswered request; not observed"
+      }
+    }
+  ],
+  "rate_cards": [
+    "rc.llm-standard",
+    "rc.operations",
+    "rc.labour-2026"
+  ],
+  "labour_roles": [
+    "scheduler"
+  ],
+  "units": [
+    "llm.input_token",
+    "llm.output_token",
+    "tool.call",
+    "sms.message"
+  ],
+  "required_evidence": [
+    "appointment.reschedule.requested",
+    "appointment.booked|appointment.booking.failed"
+  ],
+  "review": {
+    "exposure_threshold": "10.00",
+    "random_audit_rate": "0.10"
+  }
+}

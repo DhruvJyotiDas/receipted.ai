@@ -1,0 +1,151 @@
+{
+  "name": "terminal loop",
+  "description": "The agent asks for the same thing three times without progress and the transaction ends.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_looped",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:looped",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_looped",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:looped",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_looped",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:looped",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Can you give me the reference?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_looped",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:looped",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "It is in my earlier message"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_professional_services_looped",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:looped",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Could you tell me the reference please?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_looped",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:looped",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "I already told you"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_professional_services_looped",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:looped",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "What is the reference?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_looped",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:looped",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:looped": {
+      "label": "looped",
+      "state": "final",
+      "flags": [
+        "loop_detected"
+      ],
+      "effects": {
+        "friction_loop": "configured"
+      }
+    }
+  }
+}

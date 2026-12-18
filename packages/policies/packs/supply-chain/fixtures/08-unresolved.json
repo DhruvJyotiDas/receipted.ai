@@ -1,0 +1,125 @@
+{
+  "name": "unresolved: no authoritative record yet",
+  "description": "The transaction ended but no final authoritative record exists. It stays open with a reason and is routed for review.",
+  "industry": "logistics",
+  "events": [
+    {
+      "id": "e01",
+      "type": "delivery.exception.reported",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_supply_chain_unresolved",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "delivery_exception",
+        "requested_window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_supply_chain_unresolved",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "data": {
+        "text": "Please do this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_supply_chain_unresolved",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "data": {
+        "text": "Submitted",
+        "intent": "confirm_submitted"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_supply_chain_unresolved",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_supply_chain_unresolved",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "redelivery.scheduled"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_supply_chain_unresolved",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:unresolved",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:unresolved": {
+      "label": null,
+      "state": "open",
+      "pending_reason_contains": "no terminal rule matched"
+    }
+  }
+}

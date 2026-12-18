@@ -1,0 +1,204 @@
+{
+  "events": [
+    {
+      "id": "call_syn_01:start",
+      "source": "urn:test:connector",
+      "type": "call.started",
+      "time": "2026-12-15T09:00:00Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_01"
+      },
+      "actor": {
+        "type": "customer"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "direction": "inbound",
+        "task_type": "address_update"
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_01",
+          "relation": "creates"
+        },
+        {
+          "type": "order",
+          "id": "o_6001",
+          "relation": "concerns"
+        }
+      ],
+      "sequence": 0
+    },
+    {
+      "id": "call_syn_01:turn:1",
+      "source": "urn:test:connector",
+      "type": "conversation.turn",
+      "time": "2026-12-15T09:00:00.400000Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_01"
+      },
+      "actor": {
+        "type": "ai",
+        "ref": "agent_voice_refunds"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "length": 37
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_01",
+          "relation": "acts_on"
+        }
+      ],
+      "sequence": 1
+    },
+    {
+      "id": "call_syn_01:turn:2",
+      "source": "urn:test:connector",
+      "type": "conversation.turn",
+      "time": "2026-12-15T09:00:03.200000Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_01"
+      },
+      "actor": {
+        "type": "customer"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "length": 37
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_01",
+          "relation": "acts_on"
+        }
+      ],
+      "sequence": 2
+    },
+    {
+      "id": "call_syn_01:turn:3",
+      "source": "urn:test:connector",
+      "type": "conversation.turn",
+      "time": "2026-12-15T09:00:03.200000Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_01"
+      },
+      "actor": {
+        "type": "ai",
+        "ref": "agent_voice_refunds"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "length": 32
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_01",
+          "relation": "acts_on"
+        }
+      ],
+      "sequence": 3
+    },
+    {
+      "id": "call_syn_01:end",
+      "source": "urn:test:connector",
+      "type": "call.transferred",
+      "time": "2026-12-15T09:03:05Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_01"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "reported",
+        "final": false
+      },
+      "data": {
+        "reason": "call_transfer"
+      },
+      "channel": "voice",
+      "objects": [
+        {
+          "type": "call",
+          "id": "call_syn_01",
+          "relation": "acts_on"
+        }
+      ],
+      "sequence": 10000
+    },
+    {
+      "id": "call_syn_01:cost",
+      "source": "urn:test:connector",
+      "type": "charge.recorded",
+      "time": "2026-12-15T09:03:05Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_01"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "authoritative",
+        "final": true
+      },
+      "data": {
+        "provider": "retell",
+        "charge_id": "retell-call_syn_01",
+        "amount": "0.1875",
+        "currency": "USD",
+        "components": [
+          {
+            "component": "llm",
+            "unit": "voice.llm",
+            "quantity": "1",
+            "amount": "0.0625"
+          },
+          {
+            "component": "tts",
+            "unit": "voice.tts",
+            "quantity": "1",
+            "amount": "0.075"
+          },
+          {
+            "component": "telephony",
+            "unit": "voice.telephony",
+            "quantity": "1",
+            "amount": "0.05"
+          }
+        ]
+      },
+      "channel": "voice",
+      "sequence": 10001
+    }
+  ],
+  "skipped": [],
+  "extra": {}
+}

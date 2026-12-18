@@ -1,0 +1,283 @@
+{
+  "name": "multi-intent conversation",
+  "description": "Two intents in one conversation become two transactions, each judged on its own record. The journey-level value is owned once, by the first success.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "First thing I need"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Handling the first one",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "order.cancelled"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "order.cancelled",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "refund_total": "84.20"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Also, a second, separate request",
+        "new_intent": true
+      }
+    },
+    {
+      "id": "e09",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:03:06Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_502",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "19.99"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Handling the second one",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "tool.call",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_502",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:04:30Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_502",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "order.cancelled"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "order.cancelled",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_502",
+          "subject"
+        ]
+      ],
+      "data": {
+        "refund_total": "19.99"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_ecommerce_multi_intent",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:multi_intent#1": {
+      "label": "success",
+      "effects": {
+        "closure": "configured"
+      }
+    },
+    "chat:multi_intent#2": {
+      "label": "success",
+      "no_effects": [
+        "closure"
+      ]
+    }
+  }
+}

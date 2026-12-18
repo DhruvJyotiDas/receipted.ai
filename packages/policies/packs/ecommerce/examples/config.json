@@ -1,0 +1,18 @@
+{
+  "description": "Example raw inputs for the ecommerce pack in the ingestion envelope format. Synthetic data only.",
+  "industry": null,
+  "sources": [
+    {
+      "name": "urn:fixture:storefront-chat",
+      "max_trust": "reported"
+    },
+    {
+      "name": "urn:fixture:oms",
+      "max_trust": "authoritative"
+    }
+  ],
+  "expected_labels": {
+    "chat:success": "success",
+    "chat:contradicted": "wrong"
+  }
+}

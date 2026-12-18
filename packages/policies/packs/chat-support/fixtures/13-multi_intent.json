@@ -1,0 +1,226 @@
+{
+  "name": "multi-intent conversation",
+  "description": "The customer raises other intents mid-conversation; the agent's repeated question follows a new intent each time, so it is not a loop.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "support.request.created",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "refund_assistance",
+        "requested_amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "I need a refund"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Which order is it for?",
+        "intent": "ask_order"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Also, what are your opening hours?",
+        "new_intent": true
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Which order is it for?",
+        "intent": "ask_order"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "And can I change my email?",
+        "new_intent": true
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Which order is it for?",
+        "intent": "ask_order"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Order 881"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "tool.call",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "refund.completed"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "payment.refund.settled",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:processor",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "subject"
+        ]
+      ],
+      "data": {
+        "amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_chat_support_multi_intent",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:multi_intent",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:multi_intent": {
+      "label": "success",
+      "no_flags": [
+        "loop_detected"
+      ]
+    }
+  }
+}

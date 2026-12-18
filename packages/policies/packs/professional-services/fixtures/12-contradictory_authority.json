@@ -1,0 +1,164 @@
+{
+  "name": "contradictory authoritative outcomes",
+  "description": "Two final authoritative records disagree about the same object. The transaction is disputed and needs adjudication; no label is guessed.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_contradictory_authority",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:contradictory_authority",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_contradictory_authority",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:contradictory_authority",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Please do this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_contradictory_authority",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:contradictory_authority",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "document.opened",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_contradictory_authority",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:contradictory_authority",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e05",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_contradictory_authority",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:contradictory_authority",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_contradictory_authority",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:contradictory_authority",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:10:00Z",
+      "journey": "j_professional_services_contradictory_authority",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "450.00"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "review.reopened",
+      "time": "2026-12-15T10:11:00Z",
+      "journey": "j_professional_services_contradictory_authority",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "reason": "authority_record"
+      }
+    }
+  ],
+  "expect": {
+    "email:contradictory_authority": {
+      "label": null,
+      "state": "disputed"
+    }
+  }
+}

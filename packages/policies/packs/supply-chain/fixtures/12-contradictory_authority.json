@@ -1,0 +1,164 @@
+{
+  "name": "contradictory authoritative outcomes",
+  "description": "Two final authoritative records disagree about the same object. The transaction is disputed and needs adjudication; no label is guessed.",
+  "industry": "logistics",
+  "events": [
+    {
+      "id": "e01",
+      "type": "delivery.exception.reported",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_supply_chain_contradictory_authority",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "delivery_exception",
+        "requested_window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_supply_chain_contradictory_authority",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "data": {
+        "text": "Please do this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_supply_chain_contradictory_authority",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "data": {
+        "text": "Done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_supply_chain_contradictory_authority",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_supply_chain_contradictory_authority",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "redelivery.scheduled"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_supply_chain_contradictory_authority",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "redelivery.scheduled",
+      "time": "2026-12-15T10:10:00Z",
+      "journey": "j_supply_chain_contradictory_authority",
+      "source": "urn:fixture:carrier",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "subject"
+        ]
+      ],
+      "data": {
+        "window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "carrier.redelivery.rejected",
+      "time": "2026-12-15T10:11:00Z",
+      "journey": "j_supply_chain_contradictory_authority",
+      "source": "urn:fixture:carrier",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "subject"
+        ]
+      ],
+      "data": {
+        "reason": "authority_record"
+      }
+    }
+  ],
+  "expect": {
+    "chat:contradictory_authority": {
+      "label": null,
+      "state": "disputed"
+    }
+  }
+}

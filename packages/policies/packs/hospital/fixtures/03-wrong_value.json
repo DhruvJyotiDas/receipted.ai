@@ -1,0 +1,150 @@
+{
+  "name": "wrong amount or value; loss record missing",
+  "description": "The final record carries a different value than requested: wrong. The loss record has not arrived, so the observed loss is unknown rather than zero (missing-evidence path).",
+  "industry": "healthcare",
+  "events": [
+    {
+      "id": "e01",
+      "type": "appointment.reschedule.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_hospital_wrong_value",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "appointment_reschedule",
+        "requested_slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_hospital_wrong_value",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Please sort this out"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_hospital_wrong_value",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "data": {
+        "text": "That is done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_hospital_wrong_value",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_hospital_wrong_value",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "appointment.booked"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "appointment.booked",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_hospital_wrong_value",
+      "source": "urn:fixture:scheduling",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "subject"
+        ]
+      ],
+      "data": {
+        "slot": "2027-01-15T09:30"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_hospital_wrong_value",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:wrong_value",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:wrong_value": {
+      "label": "wrong",
+      "state": "final",
+      "effects": {
+        "fee_waived": "unknown"
+      },
+      "no_effects": [
+        "rebooking_value"
+      ]
+    }
+  }
+}

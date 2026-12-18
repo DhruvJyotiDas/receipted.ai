@@ -1,0 +1,58 @@
+{
+  "event": "call_analyzed",
+  "call": {
+    "call_id": "call_syn_02",
+    "agent_id": "agent_voice_refunds",
+    "direction": "inbound",
+    "start_timestamp": 1797325200000,
+    "end_timestamp": 1797325385000,
+    "disconnection_reason": "user_hangup",
+    "metadata": {
+      "journey": "j_902",
+      "task_type": "address_update",
+      "order_ref": "o_6001"
+    },
+    "transcript_object": [
+      {
+        "role": "agent",
+        "content": "Hello, this is a synthetic assistant.",
+        "words": [
+          {
+            "start": 0.4
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": "I need to change my delivery address.",
+        "words": [
+          {
+            "start": 3.2
+          }
+        ]
+      },
+      {
+        "role": "agent",
+        "content": "Transferring you to a colleague.",
+        "words": []
+      }
+    ],
+    "call_cost": {
+      "combined_cost": 18.75,
+      "product_costs": [
+        {
+          "product": "llm",
+          "cost": 6.25
+        },
+        {
+          "product": "tts",
+          "cost": 7.5
+        },
+        {
+          "product": "telephony",
+          "cost": 5
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "description": "Configuration for the refund-journey pilot workspace. Synthetic data.",
+  "industry": "ecommerce",
+  "sources": [
+    {"name": "urn:demo:helpdesk", "kind": "helpdesk", "max_trust": "authoritative", "description": "Helpdesk tickets and work-time"},
+    {"name": "urn:demo:chatbot", "kind": "chat", "max_trust": "reported", "description": "Chat assistant transcripts, tool calls and usage"},
+    {"name": "urn:demo:voice", "kind": "voice", "max_trust": "authoritative", "description": "Voice agent calls and billed charges"},
+    {"name": "urn:demo:processor", "kind": "payments", "max_trust": "authoritative", "description": "Payment processor webhooks"},
+    {"name": "urn:demo:processor-export", "kind": "payments", "max_trust": "authoritative", "description": "Processor daily settlement export"}
+  ],
+  "cost_pools": [
+    {"id": "pool.case-desk-2026-12-15", "name": "Case desk tooling, 15 Dec 2026", "currency": "USD", "total": "0.45", "idle": "0.15",
+     "excluded": "0", "unassigned": "0", "driver": "active_seconds", "fallback": null,
+     "period_start": "2026-12-15T00:00:00Z", "period_end": "2026-12-16T00:00:00Z", "team": "service"}
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "source": "demo",
+    "id": "1",
+    "kind": "task",
+    "transaction": "tx_1",
+    "journey": "j_17",
+    "period": "2026-12",
+    "channel": "chat",
+    "team": "digital",
+    "currency": "USD",
+    "release": "chat-1.0",
+    "facts": {
+      "contradicted": true
+    },
+    "evidence": {
+      "goodwill_usd": "3"
+    },
+    "usage": {
+      "direct_usd": "0.18",
+      "active_minutes": 0,
+      "allocated_usd": "0"
+    }
+  },
+  {
+    "source": "demo",
+    "id": "2",
+    "kind": "task",
+    "transaction": "tx_2",
+    "journey": "j_17",
+    "period": "2026-12",
+    "channel": "voice",
+    "team": "voice",
+    "currency": "USD",
+    "release": "chat-1.0",
+    "facts": {
+      "no_progress_repeat": true,
+      "ended": true
+    },
+    "evidence": {},
+    "usage": {
+      "direct_usd": "0.42",
+      "active_minutes": 0,
+      "allocated_usd": "0"
+    }
+  },
+  {
+    "source": "demo",
+    "id": "3",
+    "kind": "task",
+    "transaction": "tx_3",
+    "journey": "j_17",
+    "period": "2026-12",
+    "channel": "manual",
+    "team": "service",
+    "currency": "USD",
+    "release": "chat-1.0",
+    "facts": {
+      "settled_correctly": true
+    },
+    "evidence": {},
+    "usage": {
+      "direct_usd": "0",
+      "active_minutes": 4,
+      "allocated_usd": "0.30"
+    }
+  }
+]

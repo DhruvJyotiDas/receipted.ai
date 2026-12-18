@@ -1,0 +1,51 @@
+{
+  "events": [
+    {
+      "id": "call_syn_02:cost",
+      "source": "urn:test:connector",
+      "type": "charge.recorded",
+      "time": "2026-12-15T09:03:05Z",
+      "correlation": {
+        "journey": "j_902",
+        "transaction": "voice:call_syn_02"
+      },
+      "actor": {
+        "type": "system"
+      },
+      "evidence": {
+        "trust": "authoritative",
+        "final": true
+      },
+      "data": {
+        "provider": "retell",
+        "charge_id": "retell-call_syn_02",
+        "amount": "0.1875",
+        "currency": "USD",
+        "components": [
+          {
+            "component": "llm",
+            "unit": "voice.llm",
+            "quantity": "1",
+            "amount": "0.0625"
+          },
+          {
+            "component": "tts",
+            "unit": "voice.tts",
+            "quantity": "1",
+            "amount": "0.075"
+          },
+          {
+            "component": "telephony",
+            "unit": "voice.telephony",
+            "quantity": "1",
+            "amount": "0.05"
+          }
+        ]
+      },
+      "channel": "voice",
+      "sequence": 10001
+    }
+  ],
+  "skipped": [],
+  "extra": {}
+}

@@ -1,0 +1,9 @@
+{
+  "events": [],
+  "skipped": [
+    {
+      "reason": "event 'call_started' ignored"
+    }
+  ],
+  "extra": {}
+}

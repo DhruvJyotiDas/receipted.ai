@@ -1,0 +1,23 @@
+{
+  "id": "industry.professional-services",
+  "version": "1.0.0",
+  "kind": "industry",
+  "scope": {
+    "industry": "professional_services"
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Professional services layer",
+    "author": "pack:professional-services",
+    "change_reason": "Initial pack",
+    "description": "Matter-level review routing. Labour is role-priced; no individual rankings."
+  },
+  "review": {
+    "exposure_threshold": "100.00",
+    "random_audit_rate": "0.10",
+    "route": "queue:practice-quality"
+  },
+  "pending": {
+    "owner": "queue:practice-quality"
+  }
+}

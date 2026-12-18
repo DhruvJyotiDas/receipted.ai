@@ -1,0 +1,207 @@
+{
+  "name": "verified completion",
+  "description": "Final authoritative record matches the request: success with the modelled closure value.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this request"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Sure, I can do that for you",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "work.interval",
+      "time": "2026-12-15T10:30:00Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "role": "senior_reviewer",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:01:00Z",
+        "end": "2026-12-15T10:46:00Z",
+        "state": "active"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "work.interval",
+      "time": "2026-12-15T11:00:00Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "role": "senior_reviewer",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:46:00Z",
+        "end": "2026-12-15T10:56:00Z",
+        "state": "waiting"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "document.opened",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {
+        "unit": "document.page",
+        "quantity": "20",
+        "provider": "fixture",
+        "charge_id": "pages-1"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "450.00"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_professional_services_success",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:success",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:success": {
+      "label": "success",
+      "state": "final",
+      "handling_cost": "25.00",
+      "effects": {
+        "review_value": "configured"
+      },
+      "no_effects": [
+        "fee_written_off"
+      ]
+    }
+  }
+}

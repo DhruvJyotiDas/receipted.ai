@@ -1,0 +1,69 @@
+{
+  "id": "chat-support.refund-assistance",
+  "version": "1.1.0",
+  "kind": "task",
+  "extends": ["base.core"],
+  "scope": {"task_type": "refund_assistance"},
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Chat support: refund assistance",
+    "author": "pack:chat-support",
+    "change_reason": "Wait for a pending settlement instead of routing it to review (pending.wait_while)",
+    "description": "One refund intent from request to settled refund, escalation or deadline. Success requires an authoritative, final settlement whose amount matches the request. A success claim contradicted by a final processor failure is wrong. The refunded principal is never a benefit."
+  },
+  "facts": {
+    "requested_amount": {"op": "first", "event": "support.request.created", "field": "data.requested_amount", "scope": "journey"},
+    "settled_correctly": {
+      "op": "compare", "cmp": "eq",
+      "left": {"op": "latest", "event": "payment.refund.settled", "field": "data.amount", "scope": "linked",
+               "where": [{"field": "trust", "op": "eq", "value": "authoritative"}, {"field": "final", "op": "eq", "value": true}]},
+      "right": {"op": "first", "event": "support.request.created", "field": "data.requested_amount", "scope": "journey"}
+    },
+    "settled_wrong_amount": {
+      "op": "compare", "cmp": "ne",
+      "left": {"op": "latest", "event": "payment.refund.settled", "field": "data.amount", "scope": "linked",
+               "where": [{"field": "trust", "op": "eq", "value": "authoritative"}, {"field": "final", "op": "eq", "value": true}]},
+      "right": {"op": "first", "event": "support.request.created", "field": "data.requested_amount", "scope": "journey"}
+    },
+    "contradicted": {
+      "op": "contradiction",
+      "assertion": {"event": "assistant.assertion", "claim_field": "data.claim", "object_type": "refund"},
+      "contradicts": {"refund.completed": ["payment.refund.failed"], "refund.initiated": ["payment.refund.failed"]},
+      "confirms": {"refund.completed": ["payment.refund.settled"]},
+      "require_final": true,
+      "trust": ["authoritative"]
+    },
+    "refund_pending": {"op": "exists", "event": "payment.refund.pending", "scope": "linked"}
+  },
+  "rules": [
+    {"id": "contradicted_claim", "label": "wrong", "when": {"fact": "contradicted", "op": "is_true"},
+     "reason": "an asserted refund outcome is contradicted by a final authoritative processor record"},
+    {"id": "wrong_amount", "label": "wrong", "when": {"fact": "settled_wrong_amount", "op": "is_true"},
+     "reason": "settled amount differs from the requested amount"},
+    {"id": "verified_settlement", "label": "success", "when": {"fact": "settled_correctly", "op": "is_true"},
+     "reason": "final authoritative settlement matches the requested amount"}
+  ],
+  "conflict_facts": ["contradicted"],
+  "pending": {"wait_while": ["refund_pending"], "max_wait": "P10D"},
+  "effects": [
+    {"id": "goodwill_credit", "label": "wrong", "kind": "loss", "basis": "observed", "scope": "transaction",
+     "amount_from": {"event": "payment.credit.issued", "field": "data.amount", "scope": "linked",
+                     "where": [{"field": "data.reason", "op": "eq", "value": "goodwill"}]},
+     "description": "Goodwill credit actually paid because of the wrong promise"},
+    {"id": "closure", "label": "success", "kind": "benefit", "basis": "modelled", "scope": "journey", "amount": "6.00",
+     "estimate": {"rationale": "Signed-off one-time value of a correctly closed refund case (avoided repeat contact and churn risk)",
+                  "owner": "finance:support-economics", "evidence_period": "2026-Q3", "bounds": ["4.00", "8.00"],
+                  "expires": "2027-06-30", "method": "historical repeat-contact analysis (synthetic)"},
+     "reversed_by": {"event": "payment.refund.reversed", "scope": "linked"},
+     "description": "Closure value assigned once per journey to the transaction that achieved it (convention, not causation)"},
+    {"id": "friction_loop", "label": "looped", "kind": "loss", "basis": "scenario", "scope": "transaction", "amount": "1.00",
+     "estimate": {"rationale": "Assumed customer friction from a repetition loop; not observed"}},
+    {"id": "errored_assumed", "label": "errored", "kind": "loss", "basis": "scenario", "scope": "transaction", "amount": "2.00"},
+    {"id": "no_answer_assumed", "label": "no_answer", "kind": "loss", "basis": "scenario", "scope": "transaction", "amount": "1.50"}
+  ],
+  "rate_cards": ["rc.llm-standard", "rc.voice-standard", "rc.labour-2026"],
+  "labour_roles": ["support_specialist"],
+  "units": ["llm.input_token", "llm.output_token", "llm.cached_token", "tool.call", "telephony.second", "transfer.leg"],
+  "required_evidence": ["support.request.created", "payment.refund.settled|payment.refund.failed"],
+  "review": {"exposure_threshold": "25.00", "random_audit_rate": "0.05"}
+}

@@ -1,0 +1,2396 @@
+{
+  "generated_at": "2026-12-18T05:44:43+00:00",
+  "data": {
+    "generator": "troi_core.synth",
+    "journeys": 1200,
+    "seed": 2027,
+    "synthetic": true
+  },
+  "validity": "Synthetic correctness benchmark. Business accuracy is unvalidated until independently labelled customer records exist. No competitor is compared.",
+  "environment": {
+    "python": "3.12.10",
+    "machine": "AMD64",
+    "seconds": 21.6
+  },
+  "scenarios": {
+    "annotated": {
+      "transactions": 1519,
+      "class_support": {
+        "errored": 77,
+        "looped": 207,
+        "no_answer": 57,
+        "pending": 67,
+        "success": 1010,
+        "wrong": 101
+      },
+      "splits": {
+        "time": {
+          "train": 1040,
+          "test": 479,
+          "methods": {
+            "status_only": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 0.8142,
+                  "recall": 1.0,
+                  "f1": 0.8976,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 0.4829,
+              "accuracy": 0.8476,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 479,
+              "macro_f1_ci95": [
+                0.479,
+                0.4861
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 434,
+                "mae": "0.6210",
+                "signed_bias": "0.6210",
+                "mae_ci95": [
+                  0.4184,
+                  0.8286
+                ]
+              }
+            },
+            "similarity": {
+              "per_class": {
+                "errored": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 0.9577,
+                  "recall": 0.2125,
+                  "f1": 0.3478,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 0.2246,
+              "accuracy": 0.2777,
+              "coverage": 0.3278,
+              "abstentions": 322,
+              "n": 479,
+              "macro_f1_ci95": [
+                0.2139,
+                0.2347
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 136,
+                "mae": "0.1654",
+                "signed_bias": "0.1654",
+                "mae_ci95": [
+                  0.0,
+                  0.4082
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 24,
+                    "mean_raw": 0.5741,
+                    "calibrated": 0.0,
+                    "observed": 0.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 68,
+                    "mean_raw": 0.6197,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 65,
+                    "mean_raw": 0.9,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 157,
+                "in_calibrated_bins": 157,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "supervised": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 0.0187,
+                  "f1": 0.0368,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 0.5061,
+              "accuracy": 0.2276,
+              "coverage": 0.2276,
+              "abstentions": 370,
+              "n": 479,
+              "macro_f1_ci95": [
+                0.502,
+                0.5105
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 109,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 6,
+                    "mean_raw": 0.5668,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 88,
+                    "mean_raw": 0.7531,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 15,
+                    "mean_raw": 0.8036,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 109,
+                "in_calibrated_bins": 109,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "rules": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 479,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 434,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "hybrid": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 479,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 434,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "customer": {
+          "train": 1094,
+          "test": 425,
+          "methods": {
+            "status_only": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 0.8319,
+                  "recall": 1.0,
+                  "f1": 0.9082,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 0.4847,
+              "accuracy": 0.8659,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 425,
+              "macro_f1_ci95": [
+                0.4814,
+                0.4879
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 392,
+                "mae": "0.5408",
+                "signed_bias": "0.5408",
+                "mae_ci95": [
+                  0.3482,
+                  0.739
+                ]
+              }
+            },
+            "similarity": {
+              "per_class": {
+                "errored": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 0.9538,
+                  "recall": 0.2199,
+                  "f1": 0.3573,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 0.2262,
+              "accuracy": 0.2965,
+              "coverage": 0.3553,
+              "abstentions": 274,
+              "n": 425,
+              "macro_f1_ci95": [
+                0.2176,
+                0.2366
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 129,
+                "mae": "0.1744",
+                "signed_bias": "0.1744",
+                "mae_ci95": [
+                  0.0,
+                  0.3814
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 25,
+                    "mean_raw": 0.573,
+                    "calibrated": 0.0,
+                    "observed": 0.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 62,
+                    "mean_raw": 0.6196,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 64,
+                    "mean_raw": 0.9,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 151,
+                "in_calibrated_bins": 151,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "supervised": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 0.0142,
+                  "f1": 0.028,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 0.5047,
+              "accuracy": 0.2494,
+              "coverage": 0.2494,
+              "abstentions": 319,
+              "n": 425,
+              "macro_f1_ci95": [
+                0.5012,
+                0.5105
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 106,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 4,
+                    "mean_raw": 0.559,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 79,
+                    "mean_raw": 0.7529,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 23,
+                    "mean_raw": 0.8011,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 106,
+                "in_calibrated_bins": 106,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "rules": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 425,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 392,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "hybrid": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 425,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 392,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "journey": {
+          "train": 1021,
+          "test": 498,
+          "methods": {
+            "status_only": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 0.8264,
+                  "recall": 1.0,
+                  "f1": 0.905,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 0.4842,
+              "accuracy": 0.8574,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 498,
+              "macro_f1_ci95": [
+                0.4809,
+                0.4878
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 461,
+                "mae": "0.6985",
+                "signed_bias": "0.6985",
+                "mae_ci95": [
+                  0.469,
+                  0.9087
+                ]
+              }
+            },
+            "similarity": {
+              "per_class": {
+                "errored": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 0.9412,
+                  "recall": 0.2367,
+                  "f1": 0.3783,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 0.2297,
+              "accuracy": 0.2811,
+              "coverage": 0.3494,
+              "abstentions": 324,
+              "n": 498,
+              "macro_f1_ci95": [
+                0.2213,
+                0.2394
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 145,
+                "mae": "0.2586",
+                "signed_bias": "0.2586",
+                "mae_ci95": [
+                  0.0517,
+                  0.4934
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 34,
+                    "mean_raw": 0.5726,
+                    "calibrated": 0.0,
+                    "observed": 0.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 80,
+                    "mean_raw": 0.6192,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 60,
+                    "mean_raw": 0.9,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 174,
+                "in_calibrated_bins": 174,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "supervised": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 0.0207,
+                  "f1": 0.0406,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 0.5068,
+              "accuracy": 0.2329,
+              "coverage": 0.2329,
+              "abstentions": 382,
+              "n": 498,
+              "macro_f1_ci95": [
+                0.5028,
+                0.5122
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 116,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 7,
+                    "mean_raw": 0.5586,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 107,
+                    "mean_raw": 0.7603,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 2,
+                    "mean_raw": 0.8083,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 116,
+                "in_calibrated_bins": 116,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "rules": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 498,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 461,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "hybrid": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 498,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 461,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "review_cost": {
+        "routed_to_review": 67,
+        "share": 0.0441,
+        "minutes_each_assumed": "4",
+        "hourly_rate": "24.00",
+        "estimated_cost": "107.20"
+      }
+    },
+    "unannotated": {
+      "transactions": 1519,
+      "class_support": {
+        "errored": 77,
+        "looped": 207,
+        "no_answer": 57,
+        "pending": 67,
+        "success": 1010,
+        "wrong": 101
+      },
+      "splits": {
+        "time": {
+          "train": 1040,
+          "test": 479,
+          "methods": {
+            "status_only": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 0.8142,
+                  "recall": 1.0,
+                  "f1": 0.8976,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 0.4829,
+              "accuracy": 0.8476,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 479,
+              "macro_f1_ci95": [
+                0.479,
+                0.4861
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 434,
+                "mae": "0.6210",
+                "signed_bias": "0.6210",
+                "mae_ci95": [
+                  0.4184,
+                  0.8286
+                ]
+              }
+            },
+            "similarity": {
+              "per_class": {
+                "errored": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 0.9577,
+                  "recall": 0.2125,
+                  "f1": 0.3478,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 0.2246,
+              "accuracy": 0.2777,
+              "coverage": 0.3278,
+              "abstentions": 322,
+              "n": 479,
+              "macro_f1_ci95": [
+                0.2139,
+                0.2347
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 136,
+                "mae": "0.1654",
+                "signed_bias": "0.1654",
+                "mae_ci95": [
+                  0.0,
+                  0.4082
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 24,
+                    "mean_raw": 0.5741,
+                    "calibrated": 0.0,
+                    "observed": 0.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 68,
+                    "mean_raw": 0.6197,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 65,
+                    "mean_raw": 0.9,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 157,
+                "in_calibrated_bins": 157,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "supervised": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 0.0187,
+                  "f1": 0.0368,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 0.5061,
+              "accuracy": 0.2276,
+              "coverage": 0.2276,
+              "abstentions": 370,
+              "n": 479,
+              "macro_f1_ci95": [
+                0.502,
+                0.5105
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 109,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 6,
+                    "mean_raw": 0.5668,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 88,
+                    "mean_raw": 0.7531,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 15,
+                    "mean_raw": 0.8036,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 109,
+                "in_calibrated_bins": 109,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "rules": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 479,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 434,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "hybrid": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 21
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 65
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 17
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 320
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 39
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 479,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 434,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "customer": {
+          "train": 1094,
+          "test": 425,
+          "methods": {
+            "status_only": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 0.8319,
+                  "recall": 1.0,
+                  "f1": 0.9082,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 0.4847,
+              "accuracy": 0.8659,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 425,
+              "macro_f1_ci95": [
+                0.4814,
+                0.4879
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 392,
+                "mae": "0.5408",
+                "signed_bias": "0.5408",
+                "mae_ci95": [
+                  0.3482,
+                  0.739
+                ]
+              }
+            },
+            "similarity": {
+              "per_class": {
+                "errored": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 0.9538,
+                  "recall": 0.2199,
+                  "f1": 0.3573,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 0.2262,
+              "accuracy": 0.2965,
+              "coverage": 0.3553,
+              "abstentions": 274,
+              "n": 425,
+              "macro_f1_ci95": [
+                0.2176,
+                0.2366
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 129,
+                "mae": "0.1744",
+                "signed_bias": "0.1744",
+                "mae_ci95": [
+                  0.0,
+                  0.3814
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 25,
+                    "mean_raw": 0.573,
+                    "calibrated": 0.0,
+                    "observed": 0.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 62,
+                    "mean_raw": 0.6196,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 64,
+                    "mean_raw": 0.9,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 151,
+                "in_calibrated_bins": 151,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "supervised": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 0.0142,
+                  "f1": 0.028,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 0.5047,
+              "accuracy": 0.2494,
+              "coverage": 0.2494,
+              "abstentions": 319,
+              "n": 425,
+              "macro_f1_ci95": [
+                0.5012,
+                0.5105
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 106,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 4,
+                    "mean_raw": 0.559,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 79,
+                    "mean_raw": 0.7529,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 23,
+                    "mean_raw": 0.8011,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 106,
+                "in_calibrated_bins": 106,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "rules": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 425,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 392,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "hybrid": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 22
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 64
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 16
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 15
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 282
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 26
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 425,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 392,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        },
+        "journey": {
+          "train": 1021,
+          "test": 498,
+          "methods": {
+            "status_only": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 0.8264,
+                  "recall": 1.0,
+                  "f1": 0.905,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 0.4842,
+              "accuracy": 0.8574,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 498,
+              "macro_f1_ci95": [
+                0.4809,
+                0.4878
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 461,
+                "mae": "0.6985",
+                "signed_bias": "0.6985",
+                "mae_ci95": [
+                  0.469,
+                  0.9087
+                ]
+              }
+            },
+            "similarity": {
+              "per_class": {
+                "errored": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 0.9412,
+                  "recall": 0.2367,
+                  "f1": 0.3783,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 0.2297,
+              "accuracy": 0.2811,
+              "coverage": 0.3494,
+              "abstentions": 324,
+              "n": 498,
+              "macro_f1_ci95": [
+                0.2213,
+                0.2394
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 145,
+                "mae": "0.2586",
+                "signed_bias": "0.2586",
+                "mae_ci95": [
+                  0.0517,
+                  0.4934
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 34,
+                    "mean_raw": 0.5726,
+                    "calibrated": 0.0,
+                    "observed": 0.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 80,
+                    "mean_raw": 0.6192,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 60,
+                    "mean_raw": 0.9,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 174,
+                "in_calibrated_bins": 174,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "supervised": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 0.0207,
+                  "f1": 0.0406,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "f1": 0.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 0.5068,
+              "accuracy": 0.2329,
+              "coverage": 0.2329,
+              "abstentions": 382,
+              "n": 498,
+              "macro_f1_ci95": [
+                0.5028,
+                0.5122
+              ],
+              "wrong_recall": 0.0,
+              "wrong_recall_ci95": [
+                0.0,
+                0.0
+              ],
+              "net_value": {
+                "valued": 116,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "calibration": {
+                "bins": [
+                  {
+                    "bin": 2,
+                    "n": 7,
+                    "mean_raw": 0.5586,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 3,
+                    "n": 107,
+                    "mean_raw": 0.7603,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  },
+                  {
+                    "bin": 4,
+                    "n": 2,
+                    "mean_raw": 0.8083,
+                    "calibrated": 1.0,
+                    "observed": 1.0
+                  }
+                ],
+                "expected_calibration_error": 0.0,
+                "fitted_on": "train split",
+                "scored": 116,
+                "in_calibrated_bins": 116,
+                "note": "bins with fewer than 10 training examples stay uncalibrated and are excluded from the error"
+              }
+            },
+            "rules": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 498,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 461,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "hybrid": {
+              "per_class": {
+                "errored": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 29
+                },
+                "looped": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 60
+                },
+                "no_answer": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 20
+                },
+                "pending": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 14
+                },
+                "success": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 338
+                },
+                "wrong": {
+                  "precision": 1.0,
+                  "recall": 1.0,
+                  "f1": 1.0,
+                  "support": 37
+                }
+              },
+              "macro_f1": 1.0,
+              "accuracy": 1.0,
+              "coverage": 1.0,
+              "abstentions": 0,
+              "n": 498,
+              "macro_f1_ci95": [
+                1.0,
+                1.0
+              ],
+              "wrong_recall": 1.0,
+              "wrong_recall_ci95": [
+                1.0,
+                1.0
+              ],
+              "net_value": {
+                "valued": 461,
+                "mae": "0.0000",
+                "signed_bias": "0.0000",
+                "mae_ci95": [
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          }
+        }
+      },
+      "review_cost": {
+        "routed_to_review": 67,
+        "share": 0.0441,
+        "minutes_each_assumed": "4",
+        "hourly_rate": "24.00",
+        "estimated_cost": "107.20"
+      }
+    }
+  },
+  "allocation": {
+    "pools": 7,
+    "transactions": 319,
+    "mean_abs_difference_flat_vs_measured": "0.3831",
+    "applicable_cost_covered_pct": "100.0",
+    "note": "Measured allocation follows recorded active seconds; flat splits each pool equally across the transactions that used it. The difference is how far a flat split misstates each share; it is not an accuracy figure."
+  },
+  "gates": [
+    {
+      "scenario": "annotated",
+      "outcome_quality": {
+        "goal": "macro-F1 >= 0.85 and wrong-outcome recall >= 0.90 on held-out real cases",
+        "rules_macro_f1": 1.0,
+        "rules_wrong_recall": 1.0,
+        "met_on_synthetic": true,
+        "status": "not validated: no labelled real cases available"
+      },
+      "financial_accuracy": {
+        "goal": "at least 20% lower mean absolute net error than the strongest baseline",
+        "hybrid_mae": "0.0000",
+        "strongest_baseline": "status_only",
+        "strongest_baseline_mae": "0.6210",
+        "excluded_low_coverage": [
+          "similarity",
+          "supervised"
+        ],
+        "met_on_synthetic": true,
+        "status": "not validated: synthetic only"
+      }
+    },
+    {
+      "scenario": "unannotated",
+      "outcome_quality": {
+        "goal": "macro-F1 >= 0.85 and wrong-outcome recall >= 0.90 on held-out real cases",
+        "rules_macro_f1": 1.0,
+        "rules_wrong_recall": 1.0,
+        "met_on_synthetic": true,
+        "status": "not validated: no labelled real cases available"
+      },
+      "financial_accuracy": {
+        "goal": "at least 20% lower mean absolute net error than the strongest baseline",
+        "hybrid_mae": "0.0000",
+        "strongest_baseline": "status_only",
+        "strongest_baseline_mae": "0.6210",
+        "excluded_low_coverage": [
+          "similarity",
+          "supervised"
+        ],
+        "met_on_synthetic": true,
+        "status": "not validated: synthetic only"
+      }
+    }
+  ]
+}

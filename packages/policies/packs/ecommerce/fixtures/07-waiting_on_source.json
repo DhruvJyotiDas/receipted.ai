@@ -1,0 +1,51 @@
+{
+  "name": "unresolved: source coverage incomplete",
+  "description": "Same silence, but the source has not confirmed completeness. The engine waits instead of labelling no_answer (missing-evidence path).",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_waiting_on_source",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:waiting_on_source",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_waiting_on_source",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:waiting_on_source",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "chat:waiting_on_source": {
+      "label": null,
+      "state": "waiting",
+      "pending_reason_contains": "source coverage incomplete"
+    }
+  }
+}

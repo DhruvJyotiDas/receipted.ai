@@ -1,0 +1,240 @@
+{
+  "name": "customer corrects a typo",
+  "description": "The customer corrects mistyped details; the re-prompts follow repairs, so they are not a loop, and the corrected value is the one the final record must match.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "account.address.change.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "address_update",
+        "postcode": "SL1 4DY"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Here are my details"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Sorry, I mistyped that",
+        "correction": true
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Corrected now",
+        "correction": true
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Yes, correct"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "account.address.change.corrected",
+      "time": "2026-12-15T10:03:12Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "tool.call",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "address.updated"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "customer.address.updated",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:crm",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "subject"
+        ]
+      ],
+      "data": {
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "call.ended",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_voice_corrected_typo",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:corrected_typo",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "voice:corrected_typo": {
+      "label": "success",
+      "state": "final",
+      "no_flags": [
+        "loop_detected"
+      ]
+    }
+  }
+}

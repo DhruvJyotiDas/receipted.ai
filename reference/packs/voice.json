@@ -1,0 +1,92 @@
+{
+  "release": "voice-1.0",
+  "currency": "USD",
+  "task": "booking_call",
+  "proof": "booking_matches",
+  "rates": {
+    "billed_second": "0.003"
+  },
+  "rules": [
+    {
+      "all": {
+        "contradicted": true
+      },
+      "label": "wrong"
+    },
+    {
+      "all": {
+        "booking_matches": true
+      },
+      "label": "success"
+    },
+    {
+      "all": {
+        "terminal_error": true
+      },
+      "label": "errored"
+    },
+    {
+      "all": {
+        "no_progress_repeat": true,
+        "ended": true
+      },
+      "label": "looped"
+    },
+    {
+      "all": {
+        "overdue": true,
+        "feed_healthy": true,
+        "expected": true,
+        "responded": false
+      },
+      "label": "no_answer"
+    }
+  ],
+  "effects": {
+    "wrong": [
+      {
+        "name": "wrong",
+        "kind": "loss",
+        "amount": "5",
+        "basis": "scenario",
+        "scope": "transaction"
+      }
+    ],
+    "success": [
+      {
+        "name": "closure",
+        "kind": "benefit",
+        "amount": "10",
+        "basis": "modelled",
+        "scope": "journey"
+      }
+    ],
+    "errored": [
+      {
+        "name": "errored",
+        "kind": "loss",
+        "amount": "2",
+        "basis": "scenario",
+        "scope": "transaction"
+      }
+    ],
+    "looped": [
+      {
+        "name": "looped",
+        "kind": "loss",
+        "amount": "1",
+        "basis": "scenario",
+        "scope": "transaction"
+      }
+    ],
+    "no_answer": [
+      {
+        "name": "no_answer",
+        "kind": "loss",
+        "amount": "1.50",
+        "basis": "scenario",
+        "scope": "transaction"
+      }
+    ]
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "name": "multi-intent conversation",
+  "description": "Two intents in one conversation become two transactions, each judged on its own record. The journey-level value is owned once, by the first success.",
+  "industry": "logistics",
+  "events": [
+    {
+      "id": "e01",
+      "type": "delivery.exception.reported",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "delivery_exception",
+        "requested_window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "data": {
+        "text": "First thing I need"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "data": {
+        "text": "Handling the first one",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "redelivery.scheduled"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "redelivery.scheduled",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:carrier",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "subject"
+        ]
+      ],
+      "data": {
+        "window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#1",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "data": {
+        "text": "Also, a second, separate request",
+        "new_intent": true
+      }
+    },
+    {
+      "id": "e09",
+      "type": "delivery.exception.reported",
+      "time": "2026-12-15T10:03:06Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "objects": [
+        [
+          "shipment",
+          "shp_44121",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "delivery_exception",
+        "requested_window": "2026-12-18"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "data": {
+        "text": "Handling the second one",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "tool.call",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44121",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:04:30Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44121",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "redelivery.scheduled"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "redelivery.scheduled",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:carrier",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "shipment",
+          "shp_44121",
+          "subject"
+        ]
+      ],
+      "data": {
+        "window": "2026-12-18"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_supply_chain_multi_intent",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:multi_intent#2",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:multi_intent#1": {
+      "label": "success",
+      "effects": {
+        "redelivery_value": "configured"
+      }
+    },
+    "chat:multi_intent#2": {
+      "label": "success",
+      "no_effects": [
+        "redelivery_value"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "events": [],
+  "skipped": [
+    {
+      "reason": "unsupported Zendesk event type 'ticket.merged'"
+    }
+  ],
+  "extra": {}
+}

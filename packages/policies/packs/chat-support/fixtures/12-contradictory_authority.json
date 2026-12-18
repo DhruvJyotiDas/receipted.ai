@@ -1,0 +1,165 @@
+{
+  "name": "contradictory authoritative outcomes",
+  "description": "Two final authoritative records disagree about the same object. The transaction is disputed and needs adjudication; no label is guessed.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "support.request.created",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_chat_support_contradictory_authority",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "refund_assistance",
+        "requested_amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_chat_support_contradictory_authority",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Please do this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_chat_support_contradictory_authority",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Done",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_chat_support_contradictory_authority",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_chat_support_contradictory_authority",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "refund.completed"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_chat_support_contradictory_authority",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:contradictory_authority",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "payment.refund.settled",
+      "time": "2026-12-15T10:10:00Z",
+      "journey": "j_chat_support_contradictory_authority",
+      "source": "urn:fixture:processor",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "subject"
+        ]
+      ],
+      "data": {
+        "amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "payment.refund.failed",
+      "time": "2026-12-15T10:11:00Z",
+      "journey": "j_chat_support_contradictory_authority",
+      "source": "urn:fixture:processor",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "subject"
+        ]
+      ],
+      "data": {
+        "reason": "authority_record"
+      }
+    }
+  ],
+  "expect": {
+    "chat:contradictory_authority": {
+      "label": null,
+      "state": "disputed"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "channel.voice",
+  "version": "1.0.0",
+  "kind": "channel",
+  "scope": {"channel": "voice"},
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {"title": "Voice channel evidence", "author": "pack:voice", "change_reason": "Initial pack",
+           "description": "Call legs, dispositions and speech-recognition repair suppression for loop detection. A transfer is a routing event."},
+  "facts": {
+    "loop": {
+      "op": "repetition", "turn_events": ["conversation.turn"], "actor": ["ai"], "window": 5, "min_repeats": 3,
+      "similarity_threshold": 0.70, "method": "semantic_local",
+      "expected_repeats": {"identity_verification": 2}, "legitimate_retry_reasons": ["timeout", "system_retry", "asr_low_confidence"]
+    },
+    "call_legs": {"op": "count", "event": "call.leg"},
+    "disposition": {"op": "latest", "event": "call.disposition", "field": "data.code"}
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "event": "call_started",
+  "call": {
+    "call_id": "call_syn_03"
+  }
+}

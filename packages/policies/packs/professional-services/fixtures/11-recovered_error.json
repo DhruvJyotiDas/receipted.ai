@@ -1,0 +1,176 @@
+{
+  "name": "recovered error",
+  "description": "A failure is retried successfully inside the transaction: success, flagged recovered_error.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:recovered_error",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:recovered_error",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Please help"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:recovered_error",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Working on it",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "document.opened",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:recovered_error",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e05",
+      "type": "task.failed",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:recovered_error",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {
+        "terminal": true,
+        "error": "timeout"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "task.retry.succeeded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:recovered_error",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:recovered_error",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "450.00"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_professional_services_recovered_error",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:recovered_error",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:recovered_error": {
+      "label": "success",
+      "state": "final",
+      "flags": [
+        "recovered_error"
+      ]
+    }
+  }
+}

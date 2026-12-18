@@ -1,0 +1,243 @@
+{
+  "name": "customer corrects a typo",
+  "description": "The customer corrects mistyped details; the re-prompts follow repairs, so they are not a loop, and the corrected value is the one the final record must match.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "45.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Here are my details"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Sorry, I mistyped that",
+        "correction": true
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Corrected now",
+        "correction": true
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Yes, correct"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "review.request.corrected",
+      "time": "2026-12-15T10:03:12Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "document.opened",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e11",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "450.00"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_professional_services_corrected_typo",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:corrected_typo",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:corrected_typo": {
+      "label": "success",
+      "state": "final",
+      "no_flags": [
+        "loop_detected"
+      ]
+    }
+  }
+}

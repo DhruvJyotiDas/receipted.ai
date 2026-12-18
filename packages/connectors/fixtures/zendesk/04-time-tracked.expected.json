@@ -1,0 +1,43 @@
+{
+  "events": [
+    {
+      "id": "zd-48213:time:31",
+      "source": "urn:test:connector",
+      "type": "work.interval",
+      "time": "2026-12-15T09:10:00Z",
+      "correlation": {
+        "journey": "j_901",
+        "transaction": "desk:zd-48213"
+      },
+      "actor": {
+        "type": "human",
+        "ref": "wkr_65a000075169",
+        "role": "refund_specialist"
+      },
+      "evidence": {
+        "trust": "authoritative",
+        "final": false
+      },
+      "data": {
+        "start": "2026-12-15T09:10:00Z",
+        "end": "2026-12-15T09:18:30Z",
+        "state": "active"
+      },
+      "channel": "service_desk",
+      "objects": [
+        {
+          "type": "ticket",
+          "id": "zd-48213",
+          "relation": "acts_on"
+        },
+        {
+          "type": "order",
+          "id": "o_5521",
+          "relation": "concerns"
+        }
+      ]
+    }
+  ],
+  "skipped": [],
+  "extra": {}
+}

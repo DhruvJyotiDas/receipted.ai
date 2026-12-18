@@ -1,0 +1,35 @@
+{
+  "events": [],
+  "skipped": [
+    {
+      "reason": "allocation lacks window or totalCost",
+      "name": "broken"
+    }
+  ],
+  "extra": {
+    "pools": [
+      {
+        "pool_ref": "opencost.support-bot.2026-12-15",
+        "name": "Infrastructure: support-bot",
+        "currency": "USD",
+        "total": "14.2",
+        "idle": "2.1",
+        "period_start": "2026-12-15T00:00:00Z",
+        "period_end": "2026-12-16T00:00:00Z",
+        "driver": "transactions",
+        "team": "platform"
+      },
+      {
+        "pool_ref": "opencost.voice-gateway.2026-12-15",
+        "name": "Infrastructure: voice-gateway",
+        "currency": "USD",
+        "total": "3.05",
+        "idle": "0",
+        "period_start": "2026-12-15T00:00:00Z",
+        "period_end": "2026-12-16T00:00:00Z",
+        "driver": "transactions",
+        "team": "platform"
+      }
+    ]
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "name": "legitimate repeat is not a loop",
+  "description": "The same prompt repeats because of system_retry; that is a legitimate retry, not a loop.",
+  "industry": "healthcare",
+  "events": [
+    {
+      "id": "e01",
+      "type": "appointment.reschedule.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "appointment_reschedule",
+        "requested_slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference",
+        "retry_reason": "system_retry"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the reference?",
+        "intent": "ask_reference",
+        "retry_reason": "system_retry"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Yes, that is right"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "tool.call",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "appointment.booked"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "appointment.booked",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:scheduling",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "subject"
+        ]
+      ],
+      "data": {
+        "slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_hospital_legitimate_repeat",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:legitimate_repeat",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:legitimate_repeat": {
+      "label": "success",
+      "no_flags": [
+        "loop_detected"
+      ]
+    }
+  }
+}

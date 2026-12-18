@@ -1,0 +1,19 @@
+{
+  "id": 880011,
+  "order_id": 5521,
+  "created_at": "2026-12-15T09:40:00Z",
+  "note_attributes": {
+    "journey": "j_901",
+    "refund_ref": "rf_901"
+  },
+  "transactions": [
+    {
+      "id": 990001,
+      "kind": "refund",
+      "status": "success",
+      "amount": "40.00",
+      "currency": "USD",
+      "processed_at": "2026-12-15T09:41:10Z"
+    }
+  ]
+}

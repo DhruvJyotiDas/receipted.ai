@@ -1,0 +1,220 @@
+{
+  "name": "late reversal removes the closure value",
+  "description": "A success later reversed by an authoritative record: the closure value is reversed, once.",
+  "industry": "healthcare",
+  "events": [
+    {
+      "id": "e01",
+      "type": "appointment.reschedule.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "appointment_reschedule",
+        "requested_slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this request"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Sure, I can do that for you",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "system",
+      "data": {
+        "unit": "tool.call",
+        "quantity": "3",
+        "provider": "fixture",
+        "charge_id": "tool-1"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "system",
+      "data": {
+        "unit": "llm.input_token",
+        "quantity": "10000",
+        "provider": "fixture",
+        "charge_id": "llm-in-1"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "system",
+      "data": {
+        "unit": "llm.output_token",
+        "quantity": "2000",
+        "provider": "fixture",
+        "charge_id": "llm-out-1"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "appointment.booked"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "appointment.booked",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:scheduling",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "subject"
+        ]
+      ],
+      "data": {
+        "slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:late_reversal",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e11",
+      "type": "appointment.cancelled",
+      "time": "2026-12-15T12:00:00Z",
+      "journey": "j_hospital_late_reversal",
+      "source": "urn:fixture:scheduling",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "subject"
+        ]
+      ],
+      "data": {
+        "reason": "late_reversal"
+      }
+    }
+  ],
+  "expect": {
+    "chat:late_reversal": {
+      "label": "success",
+      "effects": {
+        "rebooking_value": "reversed"
+      }
+    }
+  }
+}

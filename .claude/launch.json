@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "troi-dev",
+      "runtimeExecutable": ".venv/Scripts/troi.exe",
+      "runtimeArgs": ["dev", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}

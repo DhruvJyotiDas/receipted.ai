@@ -1,0 +1,57 @@
+{
+  "id": "telecom.plan-change",
+  "version": "1.0.0",
+  "kind": "task",
+  "extends": ["base.core"],
+  "scope": {"task_type": "plan_change"},
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Telecom: mobile plan change (configuration-only extension)",
+    "author": "extension:telecom",
+    "change_reason": "Eighth pack added without code changes",
+    "description": "Change one subscription to the requested plan. Success needs a final billing-system plan change to exactly the requested plan code. Adds a sixth label, deferred, for customers who choose to change later. Written only as configuration: no engine code was added for it.",
+    "synthetic": true
+  },
+  "taxonomy": {
+    "labels": ["deferred"],
+    "precedence": ["wrong", "success", "deferred", "errored", "looped", "no_answer"]
+  },
+  "facts": {
+    "requested_plan": {"op": "latest", "event": "plan.change.requested", "field": "data.plan_code", "scope": "transaction"},
+    "plan_correct": {
+      "op": "compare", "cmp": "eq",
+      "left": {"op": "latest", "event": "subscription.plan.changed", "field": "data.plan_code", "scope": "linked",
+               "where": [{"field": "trust", "op": "eq", "value": "authoritative"}, {"field": "final", "op": "eq", "value": true}]},
+      "right": {"op": "latest", "event": "plan.change.requested", "field": "data.plan_code", "scope": "transaction"}
+    },
+    "plan_wrong": {
+      "op": "compare", "cmp": "ne",
+      "left": {"op": "latest", "event": "subscription.plan.changed", "field": "data.plan_code", "scope": "linked",
+               "where": [{"field": "trust", "op": "eq", "value": "authoritative"}, {"field": "final", "op": "eq", "value": true}]},
+      "right": {"op": "latest", "event": "plan.change.requested", "field": "data.plan_code", "scope": "transaction"}
+    },
+    "customer_deferred": {"op": "exists", "event": "plan.change.deferred", "where": [{"field": "actor.type", "op": "eq", "value": "customer"}]}
+  },
+  "rules": [
+    {"id": "wrong_plan", "label": "wrong", "when": {"fact": "plan_wrong", "op": "is_true"},
+     "reason": "billing changed the subscription to a different plan than requested"},
+    {"id": "correct_plan", "label": "success", "when": {"fact": "plan_correct", "op": "is_true"},
+     "reason": "final billing plan change matches the requested plan"},
+    {"id": "customer_deferred", "label": "deferred", "when": {"fact": "customer_deferred", "op": "is_true"},
+     "reason": "the customer chose to change the plan later"}
+  ],
+  "effects": [
+    {"id": "bill_shock_credit", "label": "wrong", "kind": "loss", "basis": "observed", "scope": "transaction",
+     "amount_from": {"event": "billing.credit.issued", "field": "data.amount", "scope": "linked"},
+     "description": "Credit actually issued because the subscription was moved to the wrong plan"},
+    {"id": "retention_value", "label": "success", "kind": "benefit", "basis": "modelled", "scope": "journey", "amount": "5.00",
+     "estimate": {"rationale": "Signed-off value of a correct self-service plan change (avoided store visit)",
+                  "owner": "finance:telecom-care", "evidence_period": "2026-Q3", "bounds": ["3.00", "8.00"],
+                  "expires": "2027-06-30", "method": "channel cost study (synthetic)"}}
+  ],
+  "rate_cards": ["rc.llm-standard", "rc.labour-2026"],
+  "labour_roles": ["support_specialist"],
+  "units": ["llm.input_token", "llm.output_token", "tool.call"],
+  "required_evidence": ["plan.change.requested", "subscription.plan.changed|plan.change.deferred"],
+  "review": {"exposure_threshold": "25.00", "random_audit_rate": "0.05"}
+}

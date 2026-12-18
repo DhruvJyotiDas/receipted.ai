@@ -1,0 +1,170 @@
+{
+  "name": "claim contradicted by authority",
+  "description": "The agent claimed completion; a final authoritative record says otherwise. Wrong, with the observed loss read from evidence.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_contradicted",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_contradicted",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Please sort this out"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_ecommerce_contradicted",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Done, that is all completed for you",
+        "intent": "confirm_done"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_ecommerce_contradicted",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_contradicted",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "order.cancelled"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_ecommerce_contradicted",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:contradicted",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "shipment.dispatched",
+      "time": "2026-12-15T10:30:00Z",
+      "journey": "j_ecommerce_contradicted",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "reason": "authority_record"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "logistics.return_label.charged",
+      "time": "2026-12-15T11:00:00Z",
+      "journey": "j_ecommerce_contradicted",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "amount": "7.95",
+        "currency": "USD"
+      }
+    }
+  ],
+  "expect": {
+    "chat:contradicted": {
+      "label": "wrong",
+      "state": "final",
+      "effects": {
+        "return_shipping": "7.95"
+      },
+      "no_effects": [
+        "closure"
+      ]
+    }
+  }
+}

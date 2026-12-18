@@ -1,0 +1,94 @@
+{
+  "release": "chat-1.0",
+  "currency": "USD",
+  "task": "assisted_refund",
+  "proof": "settled_correctly",
+  "rates": {
+    "direct_usd": "1",
+    "active_minutes": "0.40",
+    "allocated_usd": "1"
+  },
+  "rules": [
+    {
+      "all": {
+        "contradicted": true
+      },
+      "label": "wrong"
+    },
+    {
+      "all": {
+        "settled_correctly": true
+      },
+      "label": "success"
+    },
+    {
+      "all": {
+        "terminal_error": true
+      },
+      "label": "errored"
+    },
+    {
+      "all": {
+        "no_progress_repeat": true,
+        "ended": true
+      },
+      "label": "looped"
+    },
+    {
+      "all": {
+        "overdue": true,
+        "feed_healthy": true,
+        "expected": true,
+        "responded": false
+      },
+      "label": "no_answer"
+    }
+  ],
+  "effects": {
+    "wrong": [
+      {
+        "name": "credit",
+        "kind": "loss",
+        "field": "goodwill_usd",
+        "basis": "observed",
+        "scope": "transaction"
+      }
+    ],
+    "success": [
+      {
+        "name": "closure",
+        "kind": "benefit",
+        "amount": "6",
+        "basis": "modelled",
+        "scope": "journey"
+      }
+    ],
+    "errored": [
+      {
+        "name": "errored",
+        "kind": "loss",
+        "amount": "2",
+        "basis": "scenario",
+        "scope": "transaction"
+      }
+    ],
+    "looped": [
+      {
+        "name": "looped",
+        "kind": "loss",
+        "amount": "1",
+        "basis": "scenario",
+        "scope": "transaction"
+      }
+    ],
+    "no_answer": [
+      {
+        "name": "no_answer",
+        "kind": "loss",
+        "amount": "1.50",
+        "basis": "scenario",
+        "scope": "transaction"
+      }
+    ]
+  }
+}

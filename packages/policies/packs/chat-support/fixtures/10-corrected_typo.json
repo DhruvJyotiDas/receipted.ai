@@ -1,0 +1,227 @@
+{
+  "name": "customer corrects a typo",
+  "description": "The customer corrects mistyped details; the re-prompts follow repairs, so they are not a loop.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "support.request.created",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "refund_assistance",
+        "requested_amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Here are my details"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Sorry, I mistyped that",
+        "correction": true
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Corrected now",
+        "correction": true
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Can you confirm the details?",
+        "intent": "confirm_details"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Yes, correct"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "tool.call",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "refund.completed"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "payment.refund.settled",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:processor",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "refund",
+          "rf_901",
+          "subject"
+        ]
+      ],
+      "data": {
+        "amount": "40.00",
+        "currency": "USD"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_chat_support_corrected_typo",
+      "source": "urn:fixture:chatbot",
+      "trust": "reported",
+      "tx": "chat:corrected_typo",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:corrected_typo": {
+      "label": "success",
+      "state": "final",
+      "no_flags": [
+        "loop_detected"
+      ]
+    }
+  }
+}

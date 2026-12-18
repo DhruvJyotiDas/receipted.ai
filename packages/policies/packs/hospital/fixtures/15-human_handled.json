@@ -1,0 +1,183 @@
+{
+  "name": "handled by a person only",
+  "description": "A person handles the task with no AI. Labour is priced by role (scheduler) from active time only; waiting time is excluded.",
+  "industry": "healthcare",
+  "events": [
+    {
+      "id": "e01",
+      "type": "appointment.reschedule.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "appointment_reschedule",
+        "requested_slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "customer",
+      "data": {
+        "text": "I would like a person to handle this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "data": {
+        "text": "I will take this",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "work.interval",
+      "time": "2026-12-15T10:20:00Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "human",
+      "role": "scheduler",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:01:00Z",
+        "end": "2026-12-15T10:16:00Z",
+        "state": "active"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "work.interval",
+      "time": "2026-12-15T10:40:00Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "human",
+      "role": "scheduler",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:16:00Z",
+        "end": "2026-12-15T10:26:00Z",
+        "state": "waiting"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "case.updated",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "appointment.booked"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "appointment.booked",
+      "time": "2026-12-15T10:30:00Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:scheduling",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "appointment",
+          "apt_3302",
+          "subject"
+        ]
+      ],
+      "data": {
+        "slot": "2027-01-05T09:30"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:31:00Z",
+      "journey": "j_hospital_human_handled",
+      "source": "urn:fixture:patient-portal-chat",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "access-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:human_handled": {
+      "label": "success",
+      "handling_cost": "5.50"
+    }
+  }
+}

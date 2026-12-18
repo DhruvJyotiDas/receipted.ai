@@ -1,0 +1,18 @@
+{
+  "description": "Example raw inputs for the supply-chain pack in the ingestion envelope format. Synthetic data only.",
+  "industry": "logistics",
+  "sources": [
+    {
+      "name": "urn:fixture:delivery-assistant",
+      "max_trust": "reported"
+    },
+    {
+      "name": "urn:fixture:carrier",
+      "max_trust": "authoritative"
+    }
+  ],
+  "expected_labels": {
+    "chat:success": "success",
+    "chat:contradicted": "wrong"
+  }
+}

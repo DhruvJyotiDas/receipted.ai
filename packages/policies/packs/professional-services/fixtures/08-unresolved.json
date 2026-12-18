@@ -1,0 +1,125 @@
+{
+  "name": "unresolved: no authoritative record yet",
+  "description": "The transaction ended but no final authoritative record exists. It stays open with a reason and is routed for review.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_unresolved",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:unresolved",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_unresolved",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:unresolved",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "Please do this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_unresolved",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:unresolved",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "data": {
+        "text": "Submitted",
+        "intent": "confirm_submitted"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "document.opened",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_professional_services_unresolved",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:unresolved",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "rev_a1",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e05",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_unresolved",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:unresolved",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_unresolved",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:unresolved",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:unresolved": {
+      "label": null,
+      "state": "open",
+      "pending_reason_contains": "no terminal rule matched"
+    }
+  }
+}

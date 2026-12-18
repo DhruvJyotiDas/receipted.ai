@@ -1,0 +1,175 @@
+{
+  "name": "recovered error",
+  "description": "A failure is retried successfully inside the transaction: success, flagged recovered_error.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "Please help"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Working on it",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "task.failed",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {
+        "terminal": true,
+        "error": "timeout"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "task.retry.succeeded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "order.cancelled"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "order.cancelled",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "refund_total": "84.20"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_ecommerce_recovered_error",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:recovered_error": {
+      "label": "success",
+      "state": "final",
+      "flags": [
+        "recovered_error"
+      ]
+    }
+  }
+}

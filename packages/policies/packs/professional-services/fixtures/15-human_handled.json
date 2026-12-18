@@ -1,0 +1,183 @@
+{
+  "name": "handled by a person only",
+  "description": "A person handles the task with no AI. Labour is priced by role (senior_reviewer) from active time only; waiting time is excluded.",
+  "industry": "professional_services",
+  "events": [
+    {
+      "id": "e01",
+      "type": "review.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:human_handled",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "contract_review",
+        "fee_quote": "450.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:human_handled",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "customer",
+      "data": {
+        "text": "I would like a person to handle this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:human_handled",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "data": {
+        "text": "I will take this",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "work.interval",
+      "time": "2026-12-15T10:20:00Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:human_handled",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "role": "senior_reviewer",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:01:00Z",
+        "end": "2026-12-15T10:16:00Z",
+        "state": "active"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "work.interval",
+      "time": "2026-12-15T10:40:00Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:human_handled",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "role": "senior_reviewer",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:16:00Z",
+        "end": "2026-12-15T10:26:00Z",
+        "state": "waiting"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "document.opened",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:human_handled",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "status.asserted",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:human_handled",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "review.completed"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "review.signed_off",
+      "time": "2026-12-15T10:30:00Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-system",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "matter",
+          "mtr_2210",
+          "subject"
+        ]
+      ],
+      "data": {
+        "billed_fee": "450.00"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "work.item.closed",
+      "time": "2026-12-15T10:31:00Z",
+      "journey": "j_professional_services_human_handled",
+      "source": "urn:fixture:matter-mailbox",
+      "trust": "reported",
+      "tx": "email:human_handled",
+      "channel": "email",
+      "team": "legal-ops",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "email:human_handled": {
+      "label": "success",
+      "handling_cost": "8.00"
+    }
+  }
+}

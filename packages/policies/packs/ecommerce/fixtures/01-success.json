@@ -1,0 +1,204 @@
+{
+  "name": "verified completion",
+  "description": "Final authoritative record matches the request: success with the modelled closure value.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this request"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Sure, I can do that for you",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {
+        "unit": "tool.call",
+        "quantity": "3",
+        "provider": "fixture",
+        "charge_id": "tool-1"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {
+        "unit": "llm.input_token",
+        "quantity": "10000",
+        "provider": "fixture",
+        "charge_id": "llm-in-1"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "usage.recorded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {
+        "unit": "llm.output_token",
+        "quantity": "2000",
+        "provider": "fixture",
+        "charge_id": "llm-out-1"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "order.cancelled"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "order.cancelled",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:oms",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "subject"
+        ]
+      ],
+      "data": {
+        "refund_total": "84.20"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_ecommerce_success",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:success",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:success": {
+      "label": "success",
+      "state": "final",
+      "handling_cost": "0.12",
+      "effects": {
+        "closure": "configured"
+      },
+      "no_effects": [
+        "return_shipping"
+      ]
+    }
+  }
+}

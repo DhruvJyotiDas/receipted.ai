@@ -1,0 +1,56 @@
+{
+  "name": "no answer with complete sources",
+  "description": "The request was never answered; the source is complete past the deadline plus grace.",
+  "watermarks": {
+    "urn:fixture:voice-agent": "2026-12-15T12:00:00Z"
+  },
+  "events": [
+    {
+      "id": "e01",
+      "type": "account.address.change.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_voice_no_answer",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:no_answer",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "address_update",
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_voice_no_answer",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:no_answer",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "voice:no_answer": {
+      "label": "no_answer",
+      "state": "final",
+      "effects": {
+        "no_answer_assumed": "configured"
+      }
+    }
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "name": "multi-intent conversation",
+  "description": "Two intents in one conversation become two transactions, each judged on its own record. The journey-level value is owned once, by the first success.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "account.address.change.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#1",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "address_update",
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#1",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "First thing I need"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#1",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Handling the first one",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#1",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#1",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "address.updated"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "customer.address.updated",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:crm",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "subject"
+        ]
+      ],
+      "data": {
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "call.ended",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#1",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e08",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#2",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Also, a second, separate request",
+        "new_intent": true
+      }
+    },
+    {
+      "id": "e09",
+      "type": "account.address.change.requested",
+      "time": "2026-12-15T10:03:06Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#2",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9052",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "address_update",
+        "postcode": "LS2 7HZ"
+      }
+    },
+    {
+      "id": "e10",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:03:30Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#2",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Handling the second one",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e11",
+      "type": "tool.call",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#2",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9052",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e12",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:04:30Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#2",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9052",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "address.updated"
+      }
+    },
+    {
+      "id": "e13",
+      "type": "customer.address.updated",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:crm",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "customer_account",
+          "acct_9052",
+          "subject"
+        ]
+      ],
+      "data": {
+        "postcode": "LS2 7HZ"
+      }
+    },
+    {
+      "id": "e14",
+      "type": "call.ended",
+      "time": "2026-12-15T10:06:00Z",
+      "journey": "j_voice_multi_intent",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:multi_intent#2",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "voice:multi_intent#1": {
+      "label": "success",
+      "effects": {
+        "address_value": "configured"
+      }
+    },
+    "voice:multi_intent#2": {
+      "label": "success",
+      "no_effects": [
+        "address_value"
+      ]
+    }
+  }
+}

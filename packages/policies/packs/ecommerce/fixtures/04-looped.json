@@ -1,0 +1,147 @@
+{
+  "name": "terminal loop",
+  "description": "The agent asks for the same thing three times without progress and the transaction ends.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "order.cancellation.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_ecommerce_looped",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:looped",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "objects": [
+        [
+          "order",
+          "ord_501",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "order_cancellation",
+        "order_total": "84.20"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_ecommerce_looped",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:looped",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "I need help with this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_ecommerce_looped",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:looped",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Can you give me the reference?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_ecommerce_looped",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:looped",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "It is in my earlier message"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_ecommerce_looped",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:looped",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "Could you tell me the reference please?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_ecommerce_looped",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:looped",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "customer",
+      "data": {
+        "text": "I already told you"
+      }
+    },
+    {
+      "id": "e07",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:02:30Z",
+      "journey": "j_ecommerce_looped",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:looped",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "ai",
+      "data": {
+        "text": "What is the reference?",
+        "intent": "ask_reference"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_ecommerce_looped",
+      "source": "urn:fixture:storefront-chat",
+      "trust": "reported",
+      "tx": "chat:looped",
+      "channel": "chat",
+      "team": "digital",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:looped": {
+      "label": "looped",
+      "state": "final",
+      "flags": [
+        "loop_detected"
+      ],
+      "effects": {
+        "friction_loop": "configured"
+      }
+    }
+  }
+}

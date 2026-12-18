@@ -1,0 +1,183 @@
+{
+  "name": "handled by a person only",
+  "description": "A person handles the task with no AI. Labour is priced by role (claims_admin) from active time only; waiting time is excluded.",
+  "industry": "insurance",
+  "events": [
+    {
+      "id": "e01",
+      "type": "claim.intake.submitted",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "claim_intake",
+        "claimed_amount": "1250.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "data": {
+        "text": "I would like a person to handle this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "data": {
+        "text": "I will take this",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "work.interval",
+      "time": "2026-12-15T10:20:00Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "human",
+      "role": "claims_admin",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:01:00Z",
+        "end": "2026-12-15T10:16:00Z",
+        "state": "active"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "work.interval",
+      "time": "2026-12-15T10:40:00Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "human",
+      "role": "claims_admin",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:16:00Z",
+        "end": "2026-12-15T10:26:00Z",
+        "state": "waiting"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "case.updated",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "claim.registered"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "claim.registered",
+      "time": "2026-12-15T10:30:00Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-core",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "subject"
+        ]
+      ],
+      "data": {
+        "claimed_amount": "1250.00"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:31:00Z",
+      "journey": "j_insurance_human_handled",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:human_handled",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:human_handled": {
+      "label": "success",
+      "handling_cost": "7.50"
+    }
+  }
+}

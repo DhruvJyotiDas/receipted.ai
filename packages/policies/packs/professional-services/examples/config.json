@@ -1,0 +1,18 @@
+{
+  "description": "Example raw inputs for the professional-services pack in the ingestion envelope format. Synthetic data only.",
+  "industry": "professional_services",
+  "sources": [
+    {
+      "name": "urn:fixture:matter-mailbox",
+      "max_trust": "reported"
+    },
+    {
+      "name": "urn:fixture:matter-system",
+      "max_trust": "authoritative"
+    }
+  ],
+  "expected_labels": {
+    "email:success": "success",
+    "email:contradicted": "wrong"
+  }
+}

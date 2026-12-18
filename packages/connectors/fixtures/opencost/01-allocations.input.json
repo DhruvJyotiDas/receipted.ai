@@ -1,0 +1,25 @@
+{
+  "code": 200,
+  "data": [
+    {
+      "support-bot": {
+        "window": {
+          "start": "2026-12-15T00:00:00Z",
+          "end": "2026-12-16T00:00:00Z"
+        },
+        "totalCost": 14.2,
+        "idleCost": 2.1
+      },
+      "voice-gateway": {
+        "window": {
+          "start": "2026-12-15T00:00:00Z",
+          "end": "2026-12-16T00:00:00Z"
+        },
+        "totalCost": "3.05"
+      },
+      "broken": {
+        "totalCost": 1.0
+      }
+    }
+  ]
+}

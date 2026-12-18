@@ -1,0 +1,14 @@
+{
+  "id": 880013,
+  "order_id": 5600,
+  "created_at": "2026-12-16T08:00:00Z",
+  "transactions": [
+    {
+      "id": 990006,
+      "kind": "refund",
+      "status": "success",
+      "amount": "7",
+      "currency": "USD"
+    }
+  ]
+}

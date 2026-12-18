@@ -1,0 +1,23 @@
+{
+  "id": "industry.healthcare",
+  "version": "1.0.0",
+  "kind": "industry",
+  "scope": {
+    "industry": "healthcare"
+  },
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {
+    "title": "Healthcare operations layer",
+    "author": "pack:hospital",
+    "change_reason": "Initial pack",
+    "description": "Higher audit sampling and a lower review threshold for patient-facing administration. Fixtures and demos are synthetic: no clinical notes, diagnoses or identifiers."
+  },
+  "review": {
+    "exposure_threshold": "10.00",
+    "random_audit_rate": "0.10",
+    "route": "queue:patient-access-review"
+  },
+  "pending": {
+    "owner": "queue:patient-access-review"
+  }
+}

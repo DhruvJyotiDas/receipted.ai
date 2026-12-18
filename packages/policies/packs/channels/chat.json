@@ -1,0 +1,13 @@
+{
+  "id": "channel.chat",
+  "version": "1.0.0",
+  "kind": "channel",
+  "scope": {"channel": "chat"},
+  "valid_from": "2026-01-01T00:00:00Z",
+  "meta": {"title": "Chat channel evidence", "author": "pack:chat-support", "change_reason": "Initial pack",
+           "description": "Escalation and tool-receipt evidence for chat."},
+  "facts": {
+    "escalated": {"op": "exists", "event": "conversation.transferred"},
+    "tool_receipts": {"op": "count", "event": "tool.receipt"}
+  }
+}

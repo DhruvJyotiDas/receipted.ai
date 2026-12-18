@@ -1,0 +1,175 @@
+{
+  "name": "recovered error",
+  "description": "A failure is retried successfully inside the transaction: success, flagged recovered_error.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "account.address.change.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:recovered_error",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "address_update",
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:recovered_error",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "Please help"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:recovered_error",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "data": {
+        "text": "Working on it",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:recovered_error",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "task.failed",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:recovered_error",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {
+        "terminal": true,
+        "error": "timeout"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "task.retry.succeeded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:recovered_error",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:recovered_error",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "ai",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "address.updated"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "customer.address.updated",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:crm",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "subject"
+        ]
+      ],
+      "data": {
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "call.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_voice_recovered_error",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:recovered_error",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "voice:recovered_error": {
+      "label": "success",
+      "state": "final",
+      "flags": [
+        "recovered_error"
+      ]
+    }
+  }
+}

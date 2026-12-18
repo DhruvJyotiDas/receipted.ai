@@ -1,0 +1,176 @@
+{
+  "name": "recovered error",
+  "description": "A failure is retried successfully inside the transaction: success, flagged recovered_error.",
+  "industry": "insurance",
+  "events": [
+    {
+      "id": "e01",
+      "type": "claim.intake.submitted",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "claim_intake",
+        "claimed_amount": "1250.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "data": {
+        "text": "Please help"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "data": {
+        "text": "Working on it",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "task.failed",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "system",
+      "data": {
+        "terminal": true,
+        "error": "timeout"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "task.retry.succeeded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "ai",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "claim.registered"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "claim.registered",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-core",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "subject"
+        ]
+      ],
+      "data": {
+        "claimed_amount": "1250.00"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_insurance_recovered_error",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:recovered_error": {
+      "label": "success",
+      "state": "final",
+      "flags": [
+        "recovered_error"
+      ]
+    }
+  }
+}

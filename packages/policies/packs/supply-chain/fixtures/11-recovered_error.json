@@ -1,0 +1,176 @@
+{
+  "name": "recovered error",
+  "description": "A failure is retried successfully inside the transaction: success, flagged recovered_error.",
+  "industry": "logistics",
+  "events": [
+    {
+      "id": "e01",
+      "type": "delivery.exception.reported",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "delivery_exception",
+        "requested_window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "customer",
+      "data": {
+        "text": "Please help"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "data": {
+        "text": "Working on it",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "tool.call",
+      "time": "2026-12-15T10:01:00Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "acts_on"
+        ]
+      ],
+      "data": {
+        "tool": "system_api"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "task.failed",
+      "time": "2026-12-15T10:01:30Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "system",
+      "data": {
+        "terminal": true,
+        "error": "timeout"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "task.retry.succeeded",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "system",
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "ai",
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "redelivery.scheduled"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "redelivery.scheduled",
+      "time": "2026-12-15T10:04:00Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:carrier",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "shipment",
+          "shp_44120",
+          "subject"
+        ]
+      ],
+      "data": {
+        "window": "2026-12-17"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "conversation.ended",
+      "time": "2026-12-15T10:05:00Z",
+      "journey": "j_supply_chain_recovered_error",
+      "source": "urn:fixture:delivery-assistant",
+      "trust": "reported",
+      "tx": "chat:recovered_error",
+      "channel": "chat",
+      "team": "logistics-desk",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "chat:recovered_error": {
+      "label": "success",
+      "state": "final",
+      "flags": [
+        "recovered_error"
+      ]
+    }
+  }
+}

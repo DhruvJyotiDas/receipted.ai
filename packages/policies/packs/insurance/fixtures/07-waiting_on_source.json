@@ -1,0 +1,52 @@
+{
+  "name": "unresolved: source coverage incomplete",
+  "description": "Same silence, but the source has not confirmed completeness. The engine waits instead of labelling no_answer (missing-evidence path).",
+  "industry": "insurance",
+  "events": [
+    {
+      "id": "e01",
+      "type": "claim.intake.submitted",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_insurance_waiting_on_source",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:waiting_on_source",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "objects": [
+        [
+          "claim",
+          "clm_7781",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "claim_intake",
+        "claimed_amount": "1250.00"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_insurance_waiting_on_source",
+      "source": "urn:fixture:claims-assistant",
+      "trust": "reported",
+      "tx": "chat:waiting_on_source",
+      "channel": "chat",
+      "team": "claims",
+      "actor": "customer",
+      "data": {
+        "text": "Hello? I need help with this"
+      }
+    }
+  ],
+  "expect": {
+    "chat:waiting_on_source": {
+      "label": null,
+      "state": "waiting",
+      "pending_reason_contains": "source coverage incomplete"
+    }
+  }
+}

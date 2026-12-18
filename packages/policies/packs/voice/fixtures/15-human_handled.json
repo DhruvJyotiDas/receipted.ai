@@ -1,0 +1,182 @@
+{
+  "name": "handled by a person only",
+  "description": "A person handles the task with no AI. Labour is priced by role (support_specialist) from active time only; waiting time is excluded.",
+  "events": [
+    {
+      "id": "e01",
+      "type": "account.address.change.requested",
+      "time": "2026-12-15T10:00:00Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:human_handled",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "concerns"
+        ]
+      ],
+      "data": {
+        "task_type": "address_update",
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e02",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:06Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:human_handled",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "customer",
+      "data": {
+        "text": "I would like a person to handle this"
+      }
+    },
+    {
+      "id": "e03",
+      "type": "conversation.turn",
+      "time": "2026-12-15T10:00:30Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:human_handled",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "data": {
+        "text": "I will take this",
+        "intent": "acknowledge"
+      }
+    },
+    {
+      "id": "e04",
+      "type": "work.interval",
+      "time": "2026-12-15T10:20:00Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:human_handled",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "human",
+      "role": "support_specialist",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:01:00Z",
+        "end": "2026-12-15T10:16:00Z",
+        "state": "active"
+      }
+    },
+    {
+      "id": "e05",
+      "type": "work.interval",
+      "time": "2026-12-15T10:40:00Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:human_handled",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "human",
+      "role": "support_specialist",
+      "actor_ref": "wkr_7",
+      "data": {
+        "start": "2026-12-15T10:16:00Z",
+        "end": "2026-12-15T10:26:00Z",
+        "state": "waiting"
+      }
+    },
+    {
+      "id": "e06",
+      "type": "case.updated",
+      "time": "2026-12-15T10:02:00Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:human_handled",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "acts_on"
+        ]
+      ],
+      "data": {}
+    },
+    {
+      "id": "e07",
+      "type": "assistant.assertion",
+      "time": "2026-12-15T10:03:00Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:human_handled",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "human",
+      "actor_ref": "wkr_7",
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "asserts"
+        ]
+      ],
+      "data": {
+        "claim": "address.updated"
+      }
+    },
+    {
+      "id": "e08",
+      "type": "customer.address.updated",
+      "time": "2026-12-15T10:30:00Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:crm",
+      "trust": "authoritative",
+      "actor": "system",
+      "final": true,
+      "objects": [
+        [
+          "customer_account",
+          "acct_9051",
+          "subject"
+        ]
+      ],
+      "data": {
+        "postcode": "LS1 4DY"
+      }
+    },
+    {
+      "id": "e09",
+      "type": "call.ended",
+      "time": "2026-12-15T10:31:00Z",
+      "journey": "j_voice_human_handled",
+      "source": "urn:fixture:voice-agent",
+      "trust": "reported",
+      "tx": "voice:human_handled",
+      "channel": "voice",
+      "team": "contact-centre",
+      "actor": "system",
+      "data": {}
+    }
+  ],
+  "expect": {
+    "voice:human_handled": {
+      "label": "success",
+      "handling_cost": "6.00"
+    }
+  }
+}
