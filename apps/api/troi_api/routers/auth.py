@@ -82,6 +82,12 @@ def logout(response: Response, c: Ctx = Depends(ctx)) -> dict[str, str]:
     return {"status": "signed_out"}
 
 
+@router.get("/auth/hints", summary="Public sign-in hints: whether this is a demo and whether it is hosted")
+def hints(request: Request) -> dict[str, bool]:
+    settings = settings_of(request)
+    return {"demo": settings.demo_mode, "hosted": settings.is_hosted}
+
+
 @router.get("/auth/me")
 def me(c: Ctx = Depends(ctx)) -> dict[str, Any]:
     tenant = c.session.get(m.Tenant, c.actor.tenant_id)

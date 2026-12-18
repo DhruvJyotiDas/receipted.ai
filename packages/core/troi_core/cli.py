@@ -301,6 +301,83 @@ def cmd_benchmark(args: argparse.Namespace) -> None:
     print(f"wrote {j} and {md}")
 
 
+APP_ROLES = ("troi_app", "troi_worker")
+
+
+def role_password(secret: str, role: str) -> str:
+    """Password for a runtime role, derived from the secret key so a host needs only one secret."""
+    import hashlib
+    import hmac
+
+    return hmac.new(secret.encode(), f"db-role:{role}".encode(), hashlib.sha256).hexdigest()
+
+
+def role_url(admin_url: str, role: str, password: str) -> str:
+    """The admin URL with its credentials replaced by ``role``'s."""
+    from urllib.parse import quote, urlsplit, urlunsplit
+
+    parts = urlsplit(admin_url)
+    host = parts.netloc.rsplit("@", 1)[-1]
+    return urlunsplit(parts._replace(netloc=f"{quote(role)}:{quote(password)}@{host}"))
+
+
+def prepare_hosted_database(admin_url: str, secret: str) -> dict[str, str]:
+    """Migrate, give the runtime roles login passwords, and return the three role URLs.
+
+    The API and worker never use the owner role: they connect as non-owner roles that row-level security applies to."""
+    from sqlalchemy import text
+
+    from .db.session import engine_for
+
+    migrate(admin_url)
+    urls = {"TROI_ADMIN_DATABASE_URL": admin_url}
+    with engine_for(admin_url).begin() as conn:
+        for role in APP_ROLES:
+            pw = role_password(secret, role)
+            conn.execute(text(f"alter role {role} with login password '{pw}'"))  # hex only: safe to inline
+    urls["TROI_DATABASE_URL"] = role_url(admin_url, "troi_app", role_password(secret, "troi_app"))
+    urls["TROI_WORKER_DATABASE_URL"] = role_url(admin_url, "troi_worker", role_password(secret, "troi_worker"))
+    return urls
+
+
+def cmd_serve(args: argparse.Namespace) -> None:
+    """Hosted entry point (one container): prepare the database, start API and worker, seed demo data if enabled."""
+    import threading
+
+    admin_url = os.environ.get("TROI_ADMIN_DATABASE_URL") or os.environ.get("DATABASE_URL", "")
+    secret = os.environ.get("TROI_SECRET_KEY", "")
+    if not admin_url or len(secret) < 32:
+        raise SystemExit("troi serve needs TROI_ADMIN_DATABASE_URL (or DATABASE_URL) and a TROI_SECRET_KEY of 32+ chars")
+    _say("preparing database")
+    urls = prepare_hosted_database(admin_url, secret)
+    os.environ.update(urls)
+    from .config import get_settings
+
+    settings = get_settings()  # validates the hosted posture before anything listens
+    port = str(args.port or os.environ.get("PORT", "8000"))
+    env = {**os.environ}
+    procs = [
+        subprocess.Popen([sys.executable, "-m", "uvicorn", "troi_api.main:app_factory", "--factory", "--host", "0.0.0.0",  # noqa: S104 - container
+                          "--port", port, "--proxy-headers", "--forwarded-allow-ips", "*"], env=env),
+        subprocess.Popen([sys.executable, "-m", "troi_worker"], env=env),
+    ]
+    if settings.demo_mode:
+        def _seed() -> None:
+            try:
+                seed(urls, args.journeys)
+            except Exception as exc:  # noqa: BLE001 - seeding failure must not take the site down
+                _say(f"demo seeding failed: {type(exc).__name__}: {exc}")
+        threading.Thread(target=_seed, daemon=True).start()
+    _say(f"serving on port {port} ({settings.env})")
+    try:
+        while all(p.poll() is None for p in procs):
+            time.sleep(2)
+    finally:
+        for p in procs:
+            p.terminate()
+    raise SystemExit(next((p.returncode for p in procs if p.returncode), 1))
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="troi", description="Transaction ROI developer commands")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -320,6 +397,10 @@ def main(argv: list[str] | None = None) -> None:
     p.set_defaults(fn=cmd_api)
     sub.add_parser("worker", help="run the background worker").set_defaults(fn=cmd_worker)
     sub.add_parser("fixtures", help="run all policy pack fixtures").set_defaults(fn=cmd_fixtures)
+    p = sub.add_parser("serve", help="hosted entry point: migrate, start API + worker, seed demo data if enabled")
+    p.add_argument("--port", type=int, default=None)
+    p.add_argument("--journeys", type=int, default=300)
+    p.set_defaults(fn=cmd_serve)
     p = sub.add_parser("benchmark", help="offline outcome and allocation benchmark on held-out synthetic data")
     p.add_argument("--journeys", type=int, default=1200)
     p.add_argument("--seed", type=int, default=2027)

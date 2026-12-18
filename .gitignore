@@ -26,3 +26,4 @@ packages/sdk-ts/dist/
 Thumbs.db
 .idea/
 .vscode/
+apps/web/tsconfig.tsbuildinfo

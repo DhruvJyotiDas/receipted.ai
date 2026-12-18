@@ -22,7 +22,7 @@ def _bool(value: str | None, default: bool = False) -> bool:
 
 @dataclass
 class Settings:
-    env: str = "development"  # development | test | production
+    env: str = "development"  # development | test | demo | production  (demo: hosted, hardened, synthetic data only)
     database_url: str = ""  # runtime API role (non-owner, RLS enforced)
     worker_database_url: str = ""  # worker role
     admin_database_url: str = ""  # owner role: migrations and seeding only
@@ -46,6 +46,11 @@ class Settings:
     @property
     def is_production(self) -> bool:
         return self.env == "production"
+
+    @property
+    def is_hosted(self) -> bool:
+        """Reachable by others (hosted demo or production): secrets, secure cookies and real DB passwords required."""
+        return self.env in ("production", "demo")
 
 
 def load_env_file(path: Path) -> None:
@@ -81,7 +86,7 @@ def get_settings() -> Settings:
         llm_model=os.environ.get("TROI_LLM_MODEL", "claude-sonnet-5-5"),
         llm_api_key=os.environ.get("TROI_LLM_API_KEY", ""),
         build=os.environ.get("TROI_BUILD", "dev"),
-        cookie_secure=_bool(os.environ.get("TROI_COOKIE_SECURE"), default=env == "production"),
+        cookie_secure=_bool(os.environ.get("TROI_COOKIE_SECURE"), default=env in ("production", "demo")),
     )
     validate(s)
     return s
@@ -89,24 +94,28 @@ def get_settings() -> Settings:
 
 def validate(s: Settings) -> None:
     problems: list[str] = []
-    if s.env not in {"development", "test", "production"}:
-        problems.append(f"TROI_ENV must be development, test or production (got {s.env!r})")
+    if s.env not in {"development", "test", "demo", "production"}:
+        problems.append(f"TROI_ENV must be development, test, demo or production (got {s.env!r})")
     if not s.database_url:
         problems.append("TROI_DATABASE_URL is required (run `uv run troi dev` to create a local cluster)")
-    if s.is_production:
+    if s.is_production and s.demo_mode:
+        problems.append("production refuses TROI_DEMO_MODE=true")
+    if s.env == "demo" and not s.demo_mode:
+        problems.append("TROI_ENV=demo is for synthetic demo data only and requires TROI_DEMO_MODE=true")
+    if s.env == "demo" and not s.demo_password:
+        problems.append("TROI_ENV=demo requires TROI_DEMO_PASSWORD (there is no local file to read it from)")
+    if s.is_hosted:
         if s.secret_key == DEV_SECRET or len(s.secret_key) < 32:
-            problems.append("production requires TROI_SECRET_KEY of at least 32 characters")
-        if s.demo_mode:
-            problems.append("production refuses TROI_DEMO_MODE=true")
+            problems.append(f"{s.env} requires TROI_SECRET_KEY of at least 32 characters")
         if not s.storage_key:
-            problems.append("production requires TROI_STORAGE_KEY for encrypted object storage")
+            problems.append(f"{s.env} requires TROI_STORAGE_KEY for encrypted object storage")
         for url in (s.database_url, s.worker_database_url):
             if "@" not in url or ":@" in url or "127.0.0.1" in url and "pgserver" in url:
-                problems.append("production requires password-authenticated database URLs (no local trust cluster)")
+                problems.append(f"{s.env} requires password-authenticated database URLs (no local trust cluster)")
                 break
         if not s.cookie_secure:
-            problems.append("production requires secure cookies")
+            problems.append(f"{s.env} requires secure cookies")
         if any(o.startswith("http://") and "localhost" not in o for o in s.allowed_origins):
-            problems.append("production CORS origins must use https")
+            problems.append(f"{s.env} CORS origins must use https")
     if problems:
         raise ConfigError("; ".join(problems))

@@ -71,6 +71,8 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [hints, setHints] = useState<{ demo: boolean; hosted: boolean } | null>(null);
+  useEffect(() => { api.get<{ demo: boolean; hosted: boolean }>("/v1/auth/hints").then(setHints, () => setHints(null)); }, []);
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true);
@@ -96,7 +98,9 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
         <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         {error && <div className="field-error" role="alert">{error}</div>}
         <button className="primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-        <p className="hint">Local demo: users such as <code>analyst@demo.local</code>; the password is in <code>var/demo-credentials.txt</code>. All demo data is synthetic.</p>
+        {hints?.demo && (hints.hosted
+          ? <p className="hint">Demo: sign in as a demo user such as <code>analyst@demo.local</code> with the password you were given. All data here is synthetic.</p>
+          : <p className="hint">Local demo: users such as <code>analyst@demo.local</code>; the password is in <code>var/demo-credentials.txt</code>. All demo data is synthetic.</p>)}
       </form>
     </main>
   );
