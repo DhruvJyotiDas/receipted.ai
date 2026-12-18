@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink, Navigate, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import { useAuth } from "./auth";
 import { BASIS_HELP, ago } from "./format";
@@ -19,19 +19,25 @@ import { DemoPlayer, useAutoplay } from "./DemoPlayer";
 import { Tour, useTour } from "./Tour";
 import { ErrorBoundary, useApi, useFilterLink, useFocusTitleOnNavigate, useOnChanged } from "./ui";
 
-const NAV: [string, string, string?][] = [
-  ["/", "Overview"],
-  ["/transactions", "Transactions"],
-  ["/losses", "Loss investigation"],
-  ["/operations", "AI & human ops"],
-  ["/reviews", "Review queue", "review.act"],
-  ["/finance", "Costs & close"],
-  ["/scenarios", "Scenario lab"],
-  ["/experiments", "Experiments"],
-  ["/policies", "Policy studio"],
-  ["/sources", "Sources & imports"],
-  ["/admin", "Administration"],
-];
+const NAV = [
+  { label: "Analyze", links: [
+    ["/", "Overview"],
+    ["/transactions", "Transactions"],
+    ["/losses", "Loss investigation"],
+    ["/operations", "AI & human ops"],
+  ] },
+  { label: "Decide", links: [
+    ["/reviews", "Review queue"],
+    ["/finance", "Costs & close"],
+    ["/scenarios", "Scenario lab"],
+    ["/experiments", "Experiments"],
+  ] },
+  { label: "Configure", links: [
+    ["/policies", "Policy studio"],
+    ["/sources", "Sources & imports"],
+    ["/admin", "Administration"],
+  ] },
+] as const;
 
 const FILTERS = ["date_from", "date_to", "channel", "team", "task_type", "release", "journey"] as const;
 
@@ -40,10 +46,26 @@ export function App() {
   const tour = useTour();
   const demo = useAutoplay();
   const [navOpen, setNavOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const healthDetails = useRef<HTMLDetailsElement>(null);
   const loc = useLocation();
   const link = useFilterLink();
   useFocusTitleOnNavigate();
-  useEffect(() => setNavOpen(false), [loc.pathname]);
+  useEffect(() => {
+    setNavOpen(false);
+    if (healthDetails.current) healthDetails.current.open = false;
+  }, [loc.pathname, loc.search]);
+  useEffect(() => {
+    if (!navOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setNavOpen(false);
+        menuButton.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [navOpen]);
   const health = useApi<{ health: { open_reviews: number; unlinked_events: number; jobs_in_flight: number; last_evaluated_at: string | null; open_alerts: number } }>(
     me?.workspace ? "/v1/overview?view=scenario" : null);
   const h = health.data?.health;
@@ -67,45 +89,57 @@ export function App() {
     <div className={`shell${navOpen ? " nav-open" : ""}`}>
       <a href="#main" className="skip">Skip to content</a>
       <header className="topbar">
-        <button className="menu" aria-label="Toggle navigation" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
-        <span className="brand">Receipted</span>
-        <label className="ws">
-          <span className="sr-only">Workspace</span>
-          <select value={me?.workspace?.id ?? ""} onChange={(e) => void switchTo(e.target.value)}>
-            {me?.workspaces.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
-          </select>
-        </label>
-        {me?.workspace && me.workspace.kind !== "standard" && <span className="badge t-info">synthetic {me.workspace.kind}</span>}
-        <span className="spacer" />
-        <span className="health" aria-label="Data health">
-          {!online && <span className="badge t-bad">offline</span>}
-          {h && <>
-            <span title="Last evaluation">evaluated {ago(h.last_evaluated_at)}</span>
-            <NavLink to="/reviews">{h.open_reviews} reviews</NavLink>
-            <span className={h.unlinked_events ? "warn-text" : ""}>{h.unlinked_events} unlinked</span>
-            <span>{h.jobs_in_flight} jobs</span>
-            <NavLink to="/admin?tab=alerts" className={h.open_alerts ? "warn-text" : ""}>{h.open_alerts} alerts</NavLink>
-          </>}
-        </span>
-        <span className="who">{me?.user?.name} <span className="muted small">({me?.roles.join(", ")})</span></span>
-        {me?.demo_mode && <button disabled={demo.playing} onClick={() => {
-          if (tour.open) tour.close();
-          demo.play();
-        }}>▶ Watch demo</button>}
-        <button onClick={() => { demo.stop(); tour.start(); }} aria-label="Start the guided tour">Tour</button>
-        <button onClick={() => { demo.stop(); void logout(); }}>Sign out</button>
+        <div className="topbar-main">
+          <button className="menu" ref={menuButton} aria-label="Toggle navigation" aria-controls="app-navigation" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
+          <span className="brand"><span className="brand-mark" aria-hidden="true" />Receipted</span>
+          <label className="ws">
+            <span className="sr-only">Workspace</span>
+            <select value={me?.workspace?.id ?? ""} onChange={(e) => void switchTo(e.target.value)}>
+              {me?.workspaces.map((w) => <option key={w.id} value={w.id}>{w.name}</option>)}
+            </select>
+          </label>
+          {me?.workspace && me.workspace.kind !== "standard" && <span className="badge t-info workspace-kind" title={`Synthetic ${me.workspace.kind}`}>Synthetic</span>}
+        </div>
+        <div className="topbar-actions">
+          <details className="health" ref={healthDetails}>
+            <summary>{online ? "Data health" : "Offline"}</summary>
+            <div className="health-panel">
+              {h ? <dl className="kv">
+                <dt>Last evaluation</dt><dd>{ago(h.last_evaluated_at)}</dd>
+                <dt>Open reviews</dt><dd><NavLink to="/reviews" aria-label={`${h.open_reviews} open reviews`}>{h.open_reviews}</NavLink></dd>
+                <dt>Unlinked events</dt><dd className={h.unlinked_events ? "warn-text" : ""}>{h.unlinked_events}</dd>
+                <dt>Jobs in flight</dt><dd>{h.jobs_in_flight}</dd>
+                <dt>Open alerts</dt><dd><NavLink to="/admin?tab=alerts" aria-label={`${h.open_alerts} open alerts`} className={h.open_alerts ? "warn-text" : ""}>{h.open_alerts}</NavLink></dd>
+              </dl> : <p className="muted">Data health is currently unavailable.</p>}
+            </div>
+          </details>
+          <span className="who" title={me?.roles.join(", ")}>{me?.user?.name}</span>
+          {me?.demo_mode && <button className="watch-button" disabled={demo.playing} onClick={() => {
+            if (tour.open) tour.close();
+            setNavOpen(false);
+            demo.play();
+          }}><span aria-hidden="true">▶</span> Watch demo</button>}
+          <button onClick={() => { demo.stop(); tour.start(); }} aria-label="Start the guided tour">Tour</button>
+          <button onClick={() => { demo.stop(); void logout(); }}>Sign out</button>
+        </div>
       </header>
       {tour.open && !demo.playing && <Tour onClose={tour.close} />}
       {me?.demo_mode && demo.playing && <DemoPlayer onStop={demo.stop} />}
-      <nav className="rail" aria-label="Main">
-        <ul>
-          {NAV.map(([to, label]) => (
-            <li key={to}><NavLink to={link(to)} end={to === "/"}>{label}</NavLink></li>
-          ))}
-        </ul>
-        <p className="rail-foot muted small">Amounts are computed on the server ledger. Demo data is synthetic.</p>
+      {navOpen && <div className="nav-scrim" aria-hidden="true" onClick={() => setNavOpen(false)} />}
+      <nav className="rail" id="app-navigation" aria-label="Main">
+        {NAV.map(({ label, links }) => (
+          <div className="rail-section" key={label}>
+            <p>{label}</p>
+            <ul>
+              {links.map(([to, name]) => (
+                <li key={to}><NavLink to={link(to)} end={to === "/"} onClick={() => setNavOpen(false)}>{name}</NavLink></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p className="rail-foot">Amounts come from the workspace ledger.</p>
       </nav>
-      <main id="main" className="content">
+      <main id="main" className="content" tabIndex={-1}>
         <FilterBar />
         <ErrorBoundary key={loc.pathname}>
         <Routes>
@@ -142,8 +176,15 @@ function FilterBar() {
     setParams(p);
   };
   const active = FILTERS.filter((k) => params.get(k));
+  const clear = () => {
+    const p = new URLSearchParams(params);
+    active.forEach((k) => p.delete(k));
+    p.delete("cursor");
+    setParams(p);
+  };
   return (
     <div className="filterbar" role="search" aria-label="Report filters">
+      <span className="basis-caption" aria-hidden="true">Evidence basis</span>
       <fieldset className="basis">
         <legend className="sr-only">Evidence basis</legend>
         {(["observed", "modelled", "scenario"] as const).map((v) => (
@@ -153,7 +194,7 @@ function FilterBar() {
           </label>
         ))}
       </fieldset>
-      <button className="link" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button className="filter-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
         Filters{active.length ? ` (${active.length})` : ""}
       </button>
       {active.map((k) => (
@@ -161,6 +202,7 @@ function FilterBar() {
           <button className="link" aria-label={`Remove ${k} filter`} onClick={() => set(k, "")}>×</button>
         </span>
       ))}
+      {active.length > 1 && <button className="link small" onClick={clear}>Clear filters</button>}
       {open && (
         <div className="filter-grid">
           {FILTERS.map((k) => (

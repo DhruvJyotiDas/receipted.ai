@@ -80,6 +80,9 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [hints, setHints] = useState<Hints | null>(null);
+  const roles = hints?.demo ? hints.guest_roles : [];
+  const allowAnalyst = roles.includes("analyst");
+  const otherRoles = roles.filter((role) => role !== "analyst");
   useEffect(() => { api.get<Hints>("/v1/auth/hints").then(setHints, () => setHints(null)); }, []);
   async function guest(role: string, watch = false) {
     setBusy(true);
@@ -117,34 +120,55 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
   }
   return (
     <main className="login">
-      <form onSubmit={submit} aria-labelledby="login-title">
-        <h1 id="login-title">Receipted</h1>
-        <p className="muted">Proof of what every transaction cost, and what it was worth.</p>
-        {hints?.demo && hints.guest_roles.length > 0 && (
-          <section className="guest" aria-labelledby="guest-title">
-            <h2 id="guest-title">Try the demo</h2>
-            <p className="small muted">No sign-up. The demo uses synthetic data.</p>
-            <button type="button" className="primary" disabled={busy} onClick={() => void guest("analyst", true)}>▶ Watch the demo</button>
-            <button type="button" disabled={busy} onClick={() => void guest("analyst")}>Explore it yourself as an analyst</button>
-            <p className="or small muted">or explore in another role</p>
-            <div className="guest-roles">
-              {hints.guest_roles.filter((r) => r !== "analyst").map((r) => (
-                <button type="button" key={r} disabled={busy} onClick={() => void guest(r)}>{ROLE_LABEL[r] ?? r}</button>
-              ))}
-            </div>
-            <p className="or small muted">or sign in with an account</p>
-          </section>
-        )}
-        {!hints?.demo && <p className="muted">Sign in to your workspace.</p>}
-        <label htmlFor="email">Email</label>
-        <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
-        <label htmlFor="password">Password</label>
-        <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        {error && <div className="field-error" role="alert">{error}</div>}
-        <button className={hints?.demo ? "" : "primary"} disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
-        {hints?.demo && !hints.hosted &&
-          <p className="hint">Local demo: users such as <code>admin@demo.local</code>; the password is in <code>var/demo-credentials.txt</code>.</p>}
-      </form>
+      <div className="login-layout">
+        <section className="login-intro" aria-labelledby="login-title">
+          <div className="brand"><span className="brand-mark" aria-hidden="true" />Receipted</div>
+          <h1 id="login-title">Know what each transaction was worth.</h1>
+          <p>Connect outcomes to cost and follow the evidence behind every dollar.</p>
+          <figure className="login-receipt">
+            <figcaption>Example transaction <span>Refund request</span></figcaption>
+            <dl>
+              <dt>Outcome</dt><dd><span className="badge l-wrong">Wrong</span></dd>
+              <dt>Handling cost</dt><dd>$1.20</dd>
+              <dt>Outcome loss</dt><dd>$5.00</dd>
+              <dt className="receipt-total">Net value</dt><dd className="receipt-total">−$6.20</dd>
+            </dl>
+          </figure>
+        </section>
+        <div className="login-access">
+          {roles.length > 0 && (
+            <section className="guest" aria-labelledby="guest-title">
+              <h2 id="guest-title">Try the demo</h2>
+              <p className="muted">Explore a workspace with synthetic data. No account needed.</p>
+              {allowAnalyst && <>
+                <button type="button" className="primary" disabled={busy} onClick={() => void guest("analyst", true)}><span aria-hidden="true">▶</span> Watch the demo</button>
+                <button type="button" disabled={busy} onClick={() => void guest("analyst")}>Explore as an analyst</button>
+              </>}
+              {otherRoles.length > 0 && (
+                <details className="guest-options">
+                  <summary>Explore in another role</summary>
+                  <div className="guest-roles">
+                    {otherRoles.map((role) => (
+                      <button type="button" key={role} disabled={busy} onClick={() => void guest(role)}>{ROLE_LABEL[role] ?? role}</button>
+                    ))}
+                  </div>
+                </details>
+              )}
+            </section>
+          )}
+          {error && <div className="banner bad" role="alert">{error}</div>}
+          <form onSubmit={submit} aria-labelledby="account-title">
+            <h2 id="account-title">Sign in</h2>
+            <label htmlFor="email">Email</label>
+            <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <label htmlFor="password">Password</label>
+            <input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <button className={roles.length > 0 ? "" : "primary"} disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
+            {hints?.demo && !hints.hosted &&
+              <p className="hint">Local demo credentials are in <code>var/demo-credentials.txt</code>.</p>}
+          </form>
+        </div>
+      </div>
     </main>
   );
 }
