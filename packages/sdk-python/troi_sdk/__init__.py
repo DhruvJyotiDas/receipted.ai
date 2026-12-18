@@ -1,4 +1,4 @@
-"""Transaction ROI Python SDK: send evidence events with batching, retries, idempotency and per-event receipts.
+"""Receipted Python SDK: send evidence events with batching, retries, idempotency and per-event receipts.
 
     from troi_sdk import TroiClient, make_event
 

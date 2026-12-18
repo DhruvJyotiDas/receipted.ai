@@ -59,7 +59,7 @@ RULE = {
 
 POLICY_SCHEMA: dict[str, Any] = {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "title": "Transaction ROI policy layer",
+    "title": "Receipted policy layer",
     "type": "object",
     "required": ["id", "version", "kind"],
     "additionalProperties": False,

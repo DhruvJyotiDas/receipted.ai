@@ -124,7 +124,7 @@ def _error_from(response: httpx.Response) -> TroiError:
 
 
 class TroiClient:
-    """Send evidence events to a Transaction ROI workspace with an API key that has the ``events:write`` scope.
+    """Send evidence events to a Receipted workspace with an API key that has the ``events:write`` scope.
 
     The key never leaves the ``Authorization`` header and is not included in errors or ``repr``.
     """

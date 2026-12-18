@@ -124,7 +124,7 @@ def download(export_id: str, c: Ctx = Depends(require("exports.create"))) -> Res
 def connectors(c: Ctx = Depends(require("read"))) -> dict[str, Any]:
     return {"items": [{"adapter": name, "verification": VERIFICATION[name],
                        "mode": "file" if name == "focus" else "webhook or file",
-                       "network": "none: payloads are pushed to Transaction ROI; no outbound calls"}
+                       "network": "none: payloads are pushed to Receipted; no outbound calls"}
                       for name in sorted(ADAPTERS)]}
 
 

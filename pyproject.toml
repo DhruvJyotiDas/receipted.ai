@@ -1,7 +1,7 @@
 [project]
-name = "transaction-roi"
+name = "receipted"
 version = "0.1.0"
-description = "Transaction ROI: evidence-traced outcome and unit economics for human, AI and mixed workflows (working name)."
+description = "Receipted: evidence-traced outcome and unit economics for human, AI and mixed workflows."
 requires-python = ">=3.12,<3.15"
 dependencies = [
   "fastapi>=0.115",

@@ -180,7 +180,7 @@ export function Async<T>({ r, what, children, empty, emptyText }: { r: Loaded<T>
 // ------------------------------------------------------------------ bits
 export function Page({ title, subtitle, actions, children }: { title: string; subtitle?: ReactNode; actions?: ReactNode; children: ReactNode }) {
   useEffect(() => {
-    document.title = `${title} · Transaction ROI`;
+    document.title = `${title} · Receipted`;
   }, [title]);
   return (
     <section className="page" aria-labelledby="page-title">

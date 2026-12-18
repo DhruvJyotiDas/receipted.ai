@@ -1,7 +1,7 @@
 {
   "name": "@troi/sdk",
   "version": "0.1.0",
-  "description": "TypeScript SDK for Transaction ROI event ingestion (batching, retries, idempotency, receipts).",
+  "description": "TypeScript SDK for Receipted event ingestion (batching, retries, idempotency, receipts).",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

@@ -64,7 +64,7 @@ export function App() {
       <a href="#main" className="skip">Skip to content</a>
       <header className="topbar">
         <button className="menu" aria-label="Toggle navigation" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
-        <span className="brand">Transaction ROI</span>
+        <span className="brand">Receipted</span>
         <label className="ws">
           <span className="sr-only">Workspace</span>
           <select value={me?.workspace?.id ?? ""} onChange={(e) => void switchTo(e.target.value)}>

@@ -1,5 +1,5 @@
 /**
- * Transaction ROI TypeScript SDK: send evidence events with batching, retries, idempotency and per-event receipts.
+ * Receipted TypeScript SDK: send evidence events with batching, retries, idempotency and per-event receipts.
  *
  *   const client = new TroiClient({ baseUrl: "https://troi.example.internal", apiKey: process.env.TROI_API_KEY! });
  *   const result = await client.sendEvents([makeEvent({ source: "urn:acme:helpdesk", type: "support.request.created",

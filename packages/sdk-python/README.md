@@ -1,6 +1,6 @@
 # troi-sdk (Python)
 
-Sends evidence events to a Transaction ROI workspace. It splits them into bounded batches, retries transient
+Sends evidence events to a Receipted workspace. It splits them into bounded batches, retries transient
 failures, makes redelivery safe and returns one receipt per event. Its only dependency is `httpx`.
 
 ```python

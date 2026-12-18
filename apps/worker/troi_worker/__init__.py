@@ -1,1 +1,1 @@
-"""Transaction ROI package."""
+"""Receipted package."""

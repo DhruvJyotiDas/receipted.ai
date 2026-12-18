@@ -90,7 +90,7 @@ function Login({ onDone }: { onDone: () => Promise<void> }) {
   return (
     <main className="login">
       <form onSubmit={submit} aria-labelledby="login-title">
-        <h1 id="login-title">Transaction ROI</h1>
+        <h1 id="login-title">Receipted</h1>
         <p className="muted">Sign in to your workspace.</p>
         <label htmlFor="email">Email</label>
         <input id="email" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />

@@ -1,4 +1,4 @@
-# Receipted (Transaction ROI): one container with the API, the background worker and the built web app.
+# Receipted: one container with the API, the background worker and the built web app.
 # Start command: `troi serve` (migrates, starts API + worker, seeds synthetic demo data when TROI_DEMO_MODE=true).
 
 FROM node:22-slim AS web

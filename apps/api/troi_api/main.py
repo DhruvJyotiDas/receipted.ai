@@ -54,7 +54,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     configure_logging()
     app = FastAPI(
-        title="Transaction ROI API", version=API_VERSION,
+        title="Receipted API", version=API_VERSION,
         description=("Evidence-traced outcomes and unit economics for human, AI and mixed workflows. Amounts are decimal "
                      "strings. Every response carries `X-Request-ID` and `X-Schema-Version`."),
         openapi_url="/v1/openapi.json", docs_url="/v1/docs", redoc_url=None,

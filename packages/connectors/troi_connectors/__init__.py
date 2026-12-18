@@ -1,4 +1,4 @@
-"""Source adapters: map vendor payloads to Transaction ROI envelopes.
+"""Source adapters: map vendor payloads to Receipted envelopes.
 
 Every adapter is a pure function (no network calls, no writes) and is tested against synthetic fixtures modelled on
 the vendors' public payload documentation. None is certified against a live account: each declares

@@ -1,6 +1,6 @@
 # @troi/sdk (TypeScript)
 
-Sends evidence events to a Transaction ROI workspace from Node 18+ (or any runtime with `fetch` and Web Crypto). It
+Sends evidence events to a Receipted workspace from Node 18+ (or any runtime with `fetch` and Web Crypto). It
 has no runtime dependencies and behaves like the Python SDK.
 
 ```ts

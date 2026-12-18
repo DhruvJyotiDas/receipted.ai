@@ -238,7 +238,7 @@ def cmd_dev(args: argparse.Namespace) -> None:
                           "--port", str(args.port)], env=env),
         subprocess.Popen([sys.executable, "-m", "troi_worker"], env=env),
     ]
-    _say(f"Transaction ROI is running at http://127.0.0.1:{args.port}  (API docs: /v1/docs). Ctrl+C to stop.")
+    _say(f"Receipted is running at http://127.0.0.1:{args.port}  (API docs: /v1/docs). Ctrl+C to stop.")
     try:
         while all(p.poll() is None for p in procs):
             time.sleep(1)
@@ -379,7 +379,7 @@ def cmd_serve(args: argparse.Namespace) -> None:
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(prog="troi", description="Transaction ROI developer commands")
+    parser = argparse.ArgumentParser(prog="troi", description="Receipted developer commands")
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("dev", help="start database, migrate, seed and run API + worker")
     p.add_argument("--port", type=int, default=8000)
